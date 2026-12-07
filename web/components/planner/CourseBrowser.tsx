@@ -221,7 +221,7 @@ export default function CourseBrowser(p: Props) {
               </div>
             </div>
             <div className="pl-filter-line">
-              <span className="pl-filter-name">자리</span>
+              <span className="pl-filter-name">정원</span>
               <div className="pl-chips">
                 <button className="pl-chip" aria-pressed={p.sectionFilter.onlyOpen} onClick={() => p.onOnlyOpenChange(!p.sectionFilter.onlyOpen)} title="신청 인원이 정원보다 적은 분반만 (수집 시점 기준)">
                   정원 남은 분반만
@@ -319,7 +319,7 @@ export const CourseRow = memo(function CourseRow({
     <Fragment>
       <tr className={`pl-tr${item ? " in-cart" : ""}${open ? " open" : ""}`} onClick={onToggleOpen}>
         <td className="c-add" onClick={(e) => e.stopPropagation()}>
-          <button className="pl-add-btn" aria-pressed={!!item} aria-label={item ? `${c.name} 빼기` : `${c.name} 담기`} title={item ? "담기 취소" : "담기"} onClick={() => onSetMode(c.code, item ? null : "maybe")}>
+          <button className="pl-add-btn" aria-pressed={!!item} aria-label={item ? `${c.name} 빼기` : `${c.name} 담기`} title={item ? "빼기" : "담기"} onClick={() => onSetMode(c.code, item ? null : "maybe")}>
             <Icon name={item ? "check" : "plus"} />
           </button>
         </td>

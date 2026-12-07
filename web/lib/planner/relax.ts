@@ -16,13 +16,13 @@ export function findRelaxations(cart: CartItem[], courseByCode: Map<string, Cour
   if (c.minCredit) cands.push({ key: "min", label: `최소 ${c.minCredit}학점 조건 해제`, cond: { minCredit: 0 } });
   if (c.blockedSlots?.length) cands.push({ key: "blk", label: "빼고 싶은 시간 지우기", cond: { blockedSlots: [] } });
   if (c.requiredSlots?.length) cands.push({ key: "req", label: "꼭 넣을 시간 지우기", cond: { requiredSlots: [] } });
-  if (c.lunchFree) cands.push({ key: "lunch", label: "점심시간 비우기 해제", cond: { lunchFree: false } });
-  if (c.maxStreak) cands.push({ key: "streak", label: "3시간 연강 조건 해제", cond: { maxStreak: 0 } });
-  if (c.maxGap) cands.push({ key: "gap", label: "2시간 공강 조건 해제", cond: { maxGap: 0 } });
-  if (c.maxPerDay) cands.push({ key: "perday", label: "하루 3과목 조건 해제", cond: { maxPerDay: 0 } });
-  if (c.noRemote) cands.push({ key: "remote", label: "원격강좌 빼기 해제", cond: { noRemote: false } });
-  for (const p of c.includeProfs ?? []) cands.push({ key: `inc${p}`, label: `꼭 들을 교수님 ${p} 해제`, cond: { includeProfs: c.includeProfs.filter((x) => x !== p) } });
-  if (c.excludeProfs.length) cands.push({ key: "exc", label: "피하고 싶은 교수님 해제", cond: { excludeProfs: [] } });
+  if (c.lunchFree) cands.push({ key: "lunch", label: "점심 12~13시 비우기 해제", cond: { lunchFree: false } });
+  if (c.maxStreak) cands.push({ key: "streak", label: "‘3시간 넘는 연강 없음’ 끄기", cond: { maxStreak: 0 } });
+  if (c.maxGap) cands.push({ key: "gap", label: "‘2시간 넘는 공강 없음’ 끄기", cond: { maxGap: 0 } });
+  if (c.maxPerDay) cands.push({ key: "perday", label: "‘하루 3과목 이하’ 끄기", cond: { maxPerDay: 0 } });
+  if (c.noRemote) cands.push({ key: "remote", label: "‘원격강좌 빼기’ 끄기", cond: { noRemote: false } });
+  for (const p of c.includeProfs ?? []) cands.push({ key: `inc${p}`, label: `${p} 교수님 꼭 듣기 해제`, cond: { includeProfs: c.includeProfs.filter((x) => x !== p) } });
+  if (c.excludeProfs.length) cands.push({ key: "exc", label: "피할 교수님 모두 해제", cond: { excludeProfs: [] } });
   for (const it of cart) {
     const name = courseByCode.get(it.code)?.name ?? it.code;
     if (it.pinned) cands.push({ key: `pin${it.code}`, label: `${name} 분반 고정 해제`, cart: cart.map((x) => (x.code === it.code ? { ...x, pinned: null, mode: "maybe" } : x)) });

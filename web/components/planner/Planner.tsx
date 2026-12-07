@@ -470,7 +470,7 @@ export default function Planner() {
       track("timetable_shared", { how, courses: items.length });
       if (how === "download") { await doImage(items); flash("공유할 수 없어 이미지로 저장했어요"); }
     } catch {
-      flash("공유하지 못했어요. 이미지 저장을 이용해 주세요");
+      flash("공유하지 못했어요. 이미지로 저장해서 보내 주세요");
     }
   };
 
@@ -520,7 +520,7 @@ export default function Planner() {
         const saved = await addCloudPlan({ name, sem: st.sem, items });
         if (saveFeatured) await setFeatured(saved.id);
       } catch (e) { flash((e as Error).message); return false; }
-    } else if (!savePlan({ name, sem: st.sem, items })) { flash("저장 공간이 부족해요"); return false; }
+    } else if (!savePlan({ name, sem: st.sem, items })) { flash("브라우저 저장 공간이 부족해 저장하지 못했어요. 보관함에서 안 쓰는 시간표를 지워 주세요"); return false; }
     setSavedSig(viewSig);
     logSave("라이브러리 저장");
     track("plan_saved", { courses: view.items.length, cloud: loggedIn, featured: loggedIn && saveFeatured });
@@ -555,7 +555,7 @@ export default function Planner() {
   }, [dirty]);
 
   const copy = async (text: string) => {
-    try { await navigator.clipboard.writeText(text); flash("복사했어요"); track("code_copied"); } catch { flash("복사에 실패했어요"); }
+    try { await navigator.clipboard.writeText(text); flash("복사했어요"); track("code_copied"); } catch { flash("복사하지 못했어요. 코드를 직접 선택해서 복사해 주세요"); }
   };
 
   const sems = index ? sortSems(Object.keys(index.semesters)) : [];
@@ -577,7 +577,7 @@ export default function Planner() {
     reloadPlans();
   };
   const doDelete = async (p: SavedPlan) => {
-    if (!window.confirm(`'${p.name}'을(를) 삭제할까요?`)) return;
+    if (!window.confirm(`'${p.name}'을(를) 보관함에서 삭제할까요? 되돌릴 수 없어요.`)) return;
     if (p.cloud) await deleteCloudPlan(p.id).catch((e: Error) => flash(e.message));
     else deletePlan(p);
     reloadPlans();
@@ -776,14 +776,14 @@ export default function Planner() {
                 </div>
               )}
               <button className="pl-btn primary lg" disabled={!snapshot} onClick={() => goStep(2)}>
-                {snapshot ? (st.major ? "과목 담으러 가기 →" : "학과 없이 계속하기 →") : loadError ? "강의 데이터를 불러오지 못했어요" : "강의 정보 불러오는 중…"}
+                {snapshot ? (st.major ? "과목 담으러 가기 →" : "학과 없이 계속하기 →") : loadError ? "강의 정보를 불러오지 못했어요" : "강의 정보 불러오는 중…"}
               </button>
             </div>
           </div>
         </div>
       ) : !snapshot ? (
         loadError
-          ? <div className="pl-loading">강의 데이터를 불러오지 못했어요. 잠시 후 새로고침해 주세요.</div>
+          ? <div className="pl-loading">강의 정보를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.</div>
           : (
             // 표 모양 뼈대 (빈 화면 대신)
             <div className="pl-skel" role="status" aria-label="강의 정보 불러오는 중">
@@ -834,7 +834,9 @@ export default function Planner() {
                 <button className="pl-bar-summary" onClick={() => setModal("cart")} aria-label={`${cart.length}과목, ${credit}학점 담음, 목표 ${target}학점`}>
                   <b key={`n${cart.length}`} className="pl-bump">{cart.length}과목 담음</b> <span key={`c${credit}`} className="pl-bar-credit pl-bump">{credit} / {target}학점</span>
                   <span className="pl-credit-bar" aria-hidden><span style={{ width: `${Math.min(100, (credit / target) * 100)}%` }} data-full={short === 0} /></span>
-                  <div className="pl-hint">{short > 0 ? `목표까지 ${short}학점 더 담으면 좋아요 | 시간이 겹치면 다 못 넣을 수 있어 넉넉히` : "목표 학점만큼 담았어요 | 겹치지 않게 최대한 넣어 드려요"}</div>
+                  <div className="pl-hint">{short > 0
+                    ? <>목표까지 {short}학점 남았어요<span className="pl-hide-mobile">. 시간이 겹치면 다 못 넣으니 넉넉히 담아 두세요</span></>
+                    : <>목표 학점만큼 담았어요<span className="pl-hide-mobile">. 겹치지 않게 최대한 넣어 드려요</span></>}</div>
                 </button>
               );
             })()}
@@ -915,7 +917,7 @@ export default function Planner() {
               <>
                 <div className="pl-modal-head"><h3>새로고침할까요?</h3><button className="pl-x" aria-label="닫기" onClick={() => setModal(null)}><Icon name="close" /></button></div>
                 <div className="pl-modal-body">
-                  <div>새로고침하면 담은 과목과 조건이 <b>처음부터 다시</b> 시작돼요. (학기·학과·학번은 그대로)</div>
+                  <div>새로고침하면 담은 과목과 조건이 <b>모두 지워져요</b>. 학기·학과·학번은 그대로 남아요.</div>
                   {view ? (
                     <>
                       <div className="pl-hint">지금 보고 있는 시간표({view.items.length}과목 | {view.items.reduce((s, i) => s + i.credit, 0)}학점)를 보관함에 저장해 둘까요?</div>
