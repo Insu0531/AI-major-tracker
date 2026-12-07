@@ -692,7 +692,7 @@
 /* 2단계 하단: 목표 학점 진행 막대 */
 .pl-bar-credit { font-size: 14px; font-weight: 600; color: var(--ink-2); margin-left: 4px; font-variant-numeric: tabular-nums; }
 .pl-credit-bar { display: block; height: 6px; margin: 6px 0 4px; max-width: 360px; border-radius: 3px; background: var(--sunken); overflow: hidden; }
-.pl-credit-bar > span { display: block; height: 100%; border-radius: 3px; background: var(--pick); transition: width 0.25s ease-out; }
+.pl-credit-bar > span { display: block; height: 100%; border-radius: 3px; background: var(--accent); transition: width 0.25s ease-out; }
 .pl-credit-bar > span[data-full="true"] { background: oklch(55% 0.12 150); }
 
 /* 결과 0개: 조건 하나 풀기 버튼 */
@@ -966,3 +966,14 @@
 .pl-chev-btn:hover { background: var(--sunken-2); }
 button.pl-link { min-height: 24px; }
 .pl[data-theme="dark"] .pl-type[data-t="must"] { color: oklch(80% 0.11 25); }
+
+/* 디자인 점검 (2026-12-07 design-critique) */
+.pl-rec-jump small { font-size: inherit; }
+.pl-rec-label { font-style: normal; }
+@media (max-width: 720px) {
+  /* 좁은 칸에서 과목명이 잘리지 않게 줄바꿈 */
+  .pl-tt-block strong { word-break: break-all; font-size: 12px; line-height: 1.3; }
+  /* 시간표가 화면 위쪽에 오도록 띠·추천 버튼을 줄임 */
+  .pl-mini { width: 64px; height: 42px; }
+  .pl-strip-item { font-size: 11.5px; }
+}

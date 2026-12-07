@@ -126,7 +126,7 @@ export function dayPatterns(slotLists: [number, number, number][][]): string {
     if (!sl.length) continue;
     pats.add([...new Set(sl.map(([d]) => d))].sort().map((d) => DAY_NAMES[d]).join(""));
   }
-  return [...pats].join(" | ");
+  return [...pats].join(" 또는 "); // 분반마다 요일이 다름: "화목 또는 목"
 }
 
 export const fmtMin = (m: number) => `${Math.floor(m / 60)}:${String(Math.round(m % 60)).padStart(2, "0")}`;

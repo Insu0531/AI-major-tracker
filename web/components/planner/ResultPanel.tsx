@@ -253,8 +253,8 @@ export default function ResultPanel({
         )}
         <div className="pl-jumps">
           <button className="pl-rec-jump" onClick={() => { toggleFill(true); setTimeout(() => document.getElementById("pl-fill")?.scrollIntoView({ behavior: "smooth", block: "start" }), 30); }}>
-            <Icon name="spark" /> 내 시간표 맞춤 추천 받기
-            <em>{hasMajor ? <>전공 <b>{recs.major.length}</b> | </> : null}교양 <b>{recs.gyoyang.length}</b>개 | 과목 검색</em>
+            <Icon name="spark" /> <i className="pl-rec-label"><small className="pl-hide-mobile">내 시간표 </small>맞춤 추천<small className="pl-hide-mobile"> 받기</small></i>
+            <em>{hasMajor ? <>전공 <b>{recs.major.length}</b> | </> : null}교양 <b>{recs.gyoyang.length}</b>개<small className="pl-hide-mobile"> | 과목 검색</small></em>
           </button>
         </div>
         {response?.truncated && (
