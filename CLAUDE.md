@@ -383,6 +383,9 @@ web/lib/planner/
 
 ---
 
+## Claude 스킬 (2026-12-07)
+- `.claude/skills/`에 외부 스킬 5개(frontend-design, webapp-testing, react-best-practices, composition-patterns, web-design-guidelines). 출처·라이선스는 `.claude/skills/README.md`.
+
 ## UI/UX 개선 백로그 (2026-11-11 재정리, 중요도순)
 > 기준: 핵심 흐름(학과 선택 → 과목 담기 → 시간표 고르기 → 저장·공유·수강신청)에 주는 영향 × 사용 빈도. 난이도 하/중/상.
 > 완료: 연도·학기 분리, 학부/대학원 탭, 전 학과·대학원 이수체계, 3단계 조건 재배치·시간대 고르기, 맞춤 추천(전공/교양 탭·검색 추천·분반별·다른 전공 과목), 교과구분 칸, 준비 중 학기 조회, 이미지 블록 각지게, 카톡 도메인.
