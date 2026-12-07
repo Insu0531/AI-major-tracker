@@ -867,6 +867,7 @@ export default function Planner() {
               onSelect={setSelIdx}
               view={view}
               names={names}
+              itemsFor={itemsFor}
               onImage={() => (view?.items.some((i) => i.options.length > 1 && !i.decided) ? (setPickFor("image"), setModal("pick")) : doImage())}
               onKakao={() => (view?.items.some((i) => i.options.length > 1 && !i.decided) ? (setPickFor("kakao"), setModal("pick")) : void doKakao())}
               onSave={() => { setSaveName(""); setModal("save"); }}

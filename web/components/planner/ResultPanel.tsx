@@ -8,6 +8,7 @@ import type { Relaxation } from "@/lib/planner/relax";
 import type { TimetableItem } from "@/lib/planner/exportImage";
 import type { Course, EngineResponse } from "@/lib/planner/types";
 import Timetable from "./Timetable";
+import MiniTimetable from "./MiniTimetable";
 import Icon from "./Icon";
 
 export type ResultView = {
@@ -55,6 +56,7 @@ export default function ResultPanel({
   onSelect,
   view,
   names,
+  itemsFor,
   onImage,
   onKakao,
   onSave,
@@ -83,6 +85,8 @@ export default function ResultPanel({
   onSelect: (i: number) => void;
   view: ResultView | null;
   names: (i: number) => string[];
+  /** i번째 결과의 블록 (작은 시간표 그림용) */
+  itemsFor: (i: number) => ResultView["items"];
   onImage: () => void;
   onKakao: () => void;
   onSave: () => void;
@@ -239,8 +243,9 @@ export default function ResultPanel({
         {results.length > 1 && (
           <div className="pl-strip" role="list" aria-label="다른 시간표">
             {results.slice(0, 30).map((r, i) => (
-              <button key={i} role="listitem" className="pl-strip-item" aria-current={i === selIdx} onClick={() => onSelect(i)} title={names(i).join(" | ")}>
-                <b>{i + 1}</b> {r.metrics.credit}학점{r.metrics.freeDays ? ` | 공강 ${r.metrics.freeDays}일` : ""}
+              <button key={i} role="listitem" className="pl-strip-item" aria-current={i === selIdx} onClick={() => onSelect(i)} title={names(i).join(" | ")} aria-label={`${i + 1}번 시간표, ${r.metrics.credit}학점${r.metrics.freeDays ? `, 공강 ${r.metrics.freeDays}일` : ""}`}>
+                <MiniTimetable items={itemsFor(i)} />
+                <span><b>{i + 1}</b> {r.metrics.credit}학점{r.metrics.freeDays ? ` | 공강 ${r.metrics.freeDays}일` : ""}</span>
               </button>
             ))}
             {results.length > 30 && <button className="pl-strip-item more" onClick={() => { setListOpen(true); setTimeout(() => document.querySelector(".pl-list")?.scrollIntoView({ behavior: "smooth", block: "start" }), 30); }}>+{results.length - 30}개</button>}
