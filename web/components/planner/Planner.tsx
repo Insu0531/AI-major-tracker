@@ -701,6 +701,7 @@ export default function Planner() {
         </div>
       )}
 
+      <main className="pl-main">
       {step === 1 ? (
         <div className="pl-scroll">
           <div className="pl-intro">
@@ -842,6 +843,7 @@ export default function Planner() {
         </div>
       ) : (
         <div className="pl-plan pl-enter">
+          <h1 className="pl-sr-only">내 시간표</h1>
           <aside className="pl-cond" data-open={condOpen}>
             <button className="pl-cond-toggle" onClick={() => setCondOpen((v) => !v)} aria-expanded={condOpen}>
               <span>조건과 정렬</span><span className="pl-muted">{condOpen ? "접기" : "펼치기"} <Icon name={condOpen ? "up" : "down"} /></span>
@@ -904,6 +906,7 @@ export default function Planner() {
           </section>
         </div>
       )}
+      </main>
 
       {modal && (
         <div className="pl-modal-bg" onClick={() => { setModal(null); setPreview(null); }}>
