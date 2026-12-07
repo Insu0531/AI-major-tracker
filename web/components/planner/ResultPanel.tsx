@@ -8,6 +8,7 @@ import type { Relaxation } from "@/lib/planner/relax";
 import type { TimetableItem } from "@/lib/planner/exportImage";
 import type { Course, EngineResponse } from "@/lib/planner/types";
 import Timetable from "./Timetable";
+import MiniTimetable from "./MiniTimetable";
 import Icon from "./Icon";
 
 export type ResultView = {
@@ -55,6 +56,7 @@ export default function ResultPanel({
   onSelect,
   view,
   names,
+  itemsFor,
   onImage,
   onKakao,
   onSave,
@@ -83,6 +85,8 @@ export default function ResultPanel({
   onSelect: (i: number) => void;
   view: ResultView | null;
   names: (i: number) => string[];
+  /** i번째 결과의 블록 (작은 시간표 그림용) */
+  itemsFor: (i: number) => ResultView["items"];
   onImage: () => void;
   onKakao: () => void;
   onSave: () => void;
@@ -204,7 +208,7 @@ export default function ResultPanel({
         <div className="pl-result-bar">
           <div className="pl-nav">
             <button className="pl-btn sm" aria-label="이전 시간표" onClick={() => onSelect((selIdx - 1 + results.length) % results.length)}><Icon name="left" /></button>
-            <span>{selIdx + 1} / {results.length}</span>
+            <span aria-live="polite" aria-atomic="true" style={{ fontVariantNumeric: "tabular-nums" }}>{selIdx + 1} / {results.length}</span>
             <button className="pl-btn sm" aria-label="다음 시간표" onClick={() => onSelect((selIdx + 1) % results.length)}><Icon name="right" /></button>
           </div>
           <div className="pl-stats">
@@ -239,8 +243,9 @@ export default function ResultPanel({
         {results.length > 1 && (
           <div className="pl-strip" role="list" aria-label="다른 시간표">
             {results.slice(0, 30).map((r, i) => (
-              <button key={i} role="listitem" className="pl-strip-item" aria-current={i === selIdx} onClick={() => onSelect(i)} title={names(i).join(" | ")}>
-                <b>{i + 1}</b> {r.metrics.credit}학점{r.metrics.freeDays ? ` | 공강 ${r.metrics.freeDays}일` : ""}
+              <button key={i} role="listitem" className="pl-strip-item" aria-current={i === selIdx} onClick={() => onSelect(i)} title={names(i).join(" | ")} aria-label={`${i + 1}번 시간표, ${r.metrics.credit}학점${r.metrics.freeDays ? `, 공강 ${r.metrics.freeDays}일` : ""}`}>
+                <MiniTimetable items={itemsFor(i)} />
+                <span><b>{i + 1}</b> {r.metrics.credit}학점{r.metrics.freeDays ? ` | 공강 ${r.metrics.freeDays}일` : ""}</span>
               </button>
             ))}
             {results.length > 30 && <button className="pl-strip-item more" onClick={() => { setListOpen(true); setTimeout(() => document.querySelector(".pl-list")?.scrollIntoView({ behavior: "smooth", block: "start" }), 30); }}>+{results.length - 30}개</button>}
@@ -277,7 +282,10 @@ export default function ResultPanel({
             <input
               className="pl-field"
               type="search"
-              placeholder="다른 과목 검색해서 담기 (과목명, 코드, 교수, 학과)"
+              name="fill-search"
+              autoComplete="off"
+              enterKeyHint="search"
+              placeholder="다른 과목 검색해서 담기 (과목명, 코드, 교수, 학과)…"
               aria-label="과목 검색해서 담기"
               value={q}
               onChange={(e) => setQ(e.target.value)}

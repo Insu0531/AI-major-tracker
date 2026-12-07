@@ -130,7 +130,7 @@ export default function GuideTour({
       {/* 스포트라이트 */}
       {rect && (
         <div
-          className="pointer-events-none rounded-lg transition-all duration-200"
+          className="pointer-events-none rounded-lg transition-[top,left,width,height] duration-200 motion-reduce:transition-none"
           style={{
             position: "fixed",
             top: rect.top - PAD,

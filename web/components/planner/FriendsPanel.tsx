@@ -99,7 +99,7 @@ export default function FriendsPanel({ sems, defaultSem, flash }: { sems: string
         {profile ? (
           <>
             <div style={{ display: "flex", gap: 6 }}>
-              <input className="pl-field" style={{ flex: 1 }} readOnly value={inviteLink(profile.invite_code)} onFocus={(e) => e.target.select()} />
+              <input className="pl-field" style={{ flex: 1 }} readOnly aria-label="내 초대 링크" value={inviteLink(profile.invite_code)} onFocus={(e) => e.target.select()} />
               <button className="pl-btn primary" onClick={() => { copy(inviteLink(profile.invite_code)); track("invite_copied"); }}>링크 복사</button>
             </div>
             <div className="pl-hint" style={{ marginTop: 6 }}>
@@ -117,7 +117,7 @@ export default function FriendsPanel({ sems, defaultSem, flash }: { sems: string
       <div>
         <div className="pl-label">초대 코드로 추가</div>
         <div style={{ display: "flex", gap: 6 }}>
-          <input className="pl-field" style={{ flex: 1, textTransform: "uppercase" }} placeholder="친구에게 받은 8자리 코드" value={code}
+          <input className="pl-field" style={{ flex: 1, textTransform: "uppercase" }} placeholder="친구에게 받은 8자리 코드…" aria-label="초대 코드" name="invite-code" autoComplete="off" autoCapitalize="characters" spellCheck={false} value={code}
             onChange={(e) => setCode(e.target.value)} onKeyDown={(e) => e.key === "Enter" && add()} maxLength={12} />
           <button className="pl-btn" disabled={busy || !code.trim()} onClick={add}>추가</button>
         </div>
