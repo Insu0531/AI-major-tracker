@@ -30,8 +30,8 @@ export default function MajorPicker({
   useEffect(() => {
     if (!open) return;
     const close = (e: MouseEvent) => { if (!ref.current?.contains(e.target as Node)) setOpen(false); };
-    document.addEventListener("mousedown", close);
-    return () => document.removeEventListener("mousedown", close);
+    document.addEventListener("pointerdown", close);
+    return () => document.removeEventListener("pointerdown", close);
   }, [open]);
 
   const sorted = useMemo(() => sortMajors(options), [options]);
@@ -56,7 +56,11 @@ export default function MajorPicker({
       </div>
       {open && (
         <div className="pl-pop-panel">
-          <input autoFocus className="pl-field" placeholder="학과 검색" value={q} onChange={(e) => setQ(e.target.value)} />
+          <input
+            // 마우스 환경에서만 바로 입력 — 휴대폰은 키보드가 목록을 가리지 않게 누를 때만
+            autoFocus={typeof window !== "undefined" && window.matchMedia("(pointer: fine)").matches}
+            className="pl-field" type="search" name="major-search" aria-label="학과 검색" autoComplete="off"
+            placeholder="학과 검색…" value={q} onChange={(e) => setQ(e.target.value)} />
           <div className="pl-pop-list">
             {list.length === 0 && <div className="pl-empty">찾는 학과가 없어요</div>}
             {list.map((m) => (

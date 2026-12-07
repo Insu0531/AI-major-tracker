@@ -11,6 +11,8 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
+      {/* 글꼴 CDN 연결을 미리 열어 첫 글자 표시를 앞당김 */}
+      <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="" />
       <link
         rel="stylesheet"
         href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"

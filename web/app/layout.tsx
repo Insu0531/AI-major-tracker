@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import KakaoInit from "@/components/KakaoInit";
 import "./globals.css";
@@ -17,6 +17,13 @@ export const metadata: Metadata = {
   },
 };
 
+// 휴대폰 주소창 색을 화면 바탕과 맞춤 (확대는 막지 않음)
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#f9f6f2",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -24,15 +31,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ko" className="h-full">
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: `
-          try {
-            if (localStorage.getItem('theme') === 'dark') {
-              document.documentElement.classList.add('dark');
-            }
-          } catch(e) {}
-        ` }} />
-      </head>
       <body className="min-h-full flex flex-col">{children}<Analytics /><KakaoInit /></body>
     </html>
   );

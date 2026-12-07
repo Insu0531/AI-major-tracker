@@ -385,6 +385,13 @@ web/lib/planner/
 
 ## Claude 스킬 (2026-12-07)
 - `.claude/skills/`에 외부 스킬 5개(frontend-design, webapp-testing, react-best-practices, composition-patterns, web-design-guidelines). 출처·라이선스는 `.claude/skills/README.md`.
+- **스킬로 점검·수정 (2026-12-07)**: 첫 화면 JS 1,013KB → 770KB.
+  - Supabase는 `getSupabase()`로 계정 기능이 켜졌을 때만 동적 import(`lib/supabase.ts`, `lib/account.ts`의 `need()`는 async). 꺼져 있으면 번들에 없음.
+  - 카카오 SDK `lazyOnload`. `app/globals.css`는 바탕·글꼴만(구버전 다크 `!important` 덮어쓰기·안 쓰는 애니메이션 삭제), layout의 구버전 다크 스크립트·Planner의 `html.dark` 제거 코드 삭제.
+  - `viewport`(theme-color `#f9f6f2` = `--bg`), 글꼴 CDN preconnect.
+  - 2단계 검색: 과목별 검색 글자를 미리 만들어 두고(`hayOf`) `useDeferredValue`로 표 거르기를 늦춤.
+  - 입력칸 `name`·`aria-label`·`autoComplete="off"`·`type="search"`(지우기 ✕는 글자색 마스크), 학과 검색 자동 포커스는 마우스 환경만, 바깥 누르면 닫기는 pointerdown.
+  - 모달·목록 `overscroll-behavior: contain`, 버튼 `touch-action: manipulation`, 숫자 tabular-nums, 제목 `text-wrap: balance`, 결과 "2 / 14"는 aria-live, 투어 스포트라이트 transition-all 제거.
 
 ## UI/UX 개선 백로그 (2026-11-11 재정리, 중요도순)
 > 기준: 핵심 흐름(학과 선택 → 과목 담기 → 시간표 고르기 → 저장·공유·수강신청)에 주는 영향 × 사용 빈도. 난이도 하/중/상.

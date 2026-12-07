@@ -511,14 +511,6 @@ export default function Planner() {
     track("image_saved_bulk", { count: results.length });
   };
 
-  // 새 화면은 라이트 모드만 (기존 사이트의 다크 설정은 건드리지 않고, 이 화면에서만 끔)
-  useEffect(() => {
-    const root = document.documentElement;
-    const had = root.classList.contains("dark");
-    root.classList.remove("dark");
-    return () => { if (had) root.classList.add("dark"); };
-  }, []);
-
   const doSave = async (): Promise<boolean> => {
     if (!view || !st.sem) return false;
     const name = saveName.trim() || `${title} ${plans.length + cloudPlans.length + 1}`;
@@ -602,7 +594,7 @@ export default function Planner() {
   const renderPlanRow = (p: SavedPlan) => (
     <div key={p.id} className="pl-code-row">
       {renaming?.id === p.id ? (
-        <input autoFocus className="pl-field" value={renaming.name}
+        <input autoFocus className="pl-field" aria-label="시간표 이름" name="plan-name" autoComplete="off" value={renaming.name}
           onChange={(e) => setRenaming({ id: p.id, name: e.target.value })}
           onKeyDown={(e) => {
             if (e.key === "Enter") { void doRename(p, renaming.name.trim()); setRenaming(null); }
@@ -981,7 +973,7 @@ export default function Planner() {
               <>
                 <div className="pl-modal-head"><h3>보관함에 저장</h3><button className="pl-x" aria-label="닫기" onClick={() => setModal(null)}><Icon name="close" /></button></div>
                 <div className="pl-modal-body">
-                  <input autoFocus className="pl-field" placeholder={`${title} ${plans.length + 1}`} value={saveName}
+                  <input autoFocus className="pl-field" aria-label="저장할 이름" name="plan-name" autoComplete="off" enterKeyHint="done" placeholder={`${title} ${plans.length + 1}`} value={saveName}
                     onChange={(e) => setSaveName(e.target.value)} onKeyDown={(e) => e.key === "Enter" && doSave()} />
                   {loggedIn && (
                     <label className="pl-check">

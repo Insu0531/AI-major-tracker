@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, memo, useEffect, useMemo, useState } from "react";
+import { Fragment, memo, useDeferredValue, useEffect, useMemo, useState } from "react";
 import { track } from "@/lib/analytics";
 import { dayPatterns, formatSlots, isFull, sectionAllowed, type SectionFilter } from "@/lib/planner/data";
 import { CATEGORY_LABEL, type CartItem, type CartMode, type Category, type Conditions, type Course, type RawSection, type Slot } from "@/lib/planner/types";
@@ -102,15 +102,18 @@ export default function CourseBrowser(p: Props) {
     return () => clearTimeout(id);
   }, [q]);
 
+  // 검색 대상 글자는 과목 목록이 바뀔 때 한 번만 만들어 둠 (예전엔 글자 칠 때마다 수천 과목을 다시 이어 붙임)
+  const hayOf = useMemo(() => new Map(p.courses.map((c) => [c,
+    `${c.name}${c.code}${c.dept}${c.sections.map((s) => s.profs.join("")).join("")}`.replace(/\s/g, "").toLowerCase()])), [p.courses]);
+  // 입력칸은 바로 반응하고, 큰 표 거르기는 한 박자 늦게 (타자가 끊기지 않게)
+  const dq = useDeferredValue(q);
+
   /* 탭과 무관한 필터를 통과한 과목 (탭별 개수 표시용) */
   const base = useMemo(() => {
-    const t = q.trim().replace(/\s/g, "").toLowerCase();
+    const t = dq.trim().replace(/\s/g, "").toLowerCase();
     return p.courses.filter((c) => {
       if (!p.includeGrad && c.isGrad) return false;
-      if (t) {
-        const hay = `${c.name}${c.code}${c.dept}${c.sections.map((s) => s.profs.join("")).join("")}`.replace(/\s/g, "").toLowerCase();
-        if (!hay.includes(t)) return false;
-      }
+      if (t && !hayOf.get(c)!.includes(t)) return false;
       if (grades.length && !grades.includes(c.grade)) return false;
       if (credits.length && !credits.includes(c.credit >= 4 ? 4 : c.credit)) return false;
       if (tags.length && !tags.every((tg) => c.tags.includes(tg))) return false;
@@ -122,7 +125,7 @@ export default function CourseBrowser(p: Props) {
       }
       return true;
     });
-  }, [p.courses, p.includeGrad, p.sectionFilter, p.conditions, p.busySlots, q, grades, credits, tags, onlyFree, cartMap]);
+  }, [p.courses, p.includeGrad, p.sectionFilter, p.conditions, p.busySlots, dq, hayOf, grades, credits, tags, onlyFree, cartMap]);
 
   const counts = useMemo(() => {
     const m = new Map<Category, number>();
@@ -178,7 +181,12 @@ export default function CourseBrowser(p: Props) {
         <div className="pl-search" data-tour="search">
           <input
             className="pl-field"
-            placeholder="과목명, 코드, 교수, 학과로 전체 검색"
+            type="search"
+            name="course-search"
+            aria-label="과목 검색"
+            autoComplete="off"
+            enterKeyHint="search"
+            placeholder="과목명, 코드, 교수, 학과로 전체 검색…"
             value={q}
             onChange={(e) => { setQ(e.target.value); setLimit(PAGE); }}
           />

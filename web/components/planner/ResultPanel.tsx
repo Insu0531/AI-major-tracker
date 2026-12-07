@@ -204,7 +204,7 @@ export default function ResultPanel({
         <div className="pl-result-bar">
           <div className="pl-nav">
             <button className="pl-btn sm" aria-label="이전 시간표" onClick={() => onSelect((selIdx - 1 + results.length) % results.length)}><Icon name="left" /></button>
-            <span>{selIdx + 1} / {results.length}</span>
+            <span aria-live="polite" aria-atomic="true" style={{ fontVariantNumeric: "tabular-nums" }}>{selIdx + 1} / {results.length}</span>
             <button className="pl-btn sm" aria-label="다음 시간표" onClick={() => onSelect((selIdx + 1) % results.length)}><Icon name="right" /></button>
           </div>
           <div className="pl-stats">
@@ -277,7 +277,10 @@ export default function ResultPanel({
             <input
               className="pl-field"
               type="search"
-              placeholder="다른 과목 검색해서 담기 (과목명, 코드, 교수, 학과)"
+              name="fill-search"
+              autoComplete="off"
+              enterKeyHint="search"
+              placeholder="다른 과목 검색해서 담기 (과목명, 코드, 교수, 학과)…"
               aria-label="과목 검색해서 담기"
               value={q}
               onChange={(e) => setQ(e.target.value)}
