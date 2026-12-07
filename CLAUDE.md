@@ -343,6 +343,7 @@ SavedTimetable = { id, name, savedAt, sem: "2026-1", major, majorLabel, entryYea
 - 학기: 계절학기 포함, 시간순(1→여름→2→겨울). `lib/planner/semester.ts`의 `recommendedSem()`이 날짜로 기본 학기 선택(4~6월 여름, 7~9월 2학기, 10~11월 겨울, 12~3월 1학기; 데이터 없으면 직전 학기). 직접 고른 학기는 같은 시기 동안만 유지(`semChosenFor`). 1단계는 연도(데이터 첫 해~지금+4년)·학기 두 칸으로 따로 고르고, 데이터 없는 학기는 "(준비 중)" 표시. 그래도 조회 가능(2026-11-11 요청): `dataSemFor()`가 같은 학기의 가장 최근 해(없으면 직전 학기) 스냅샷을 대신 불러오고, 1단계 안내 + 2·3단계 상단 노란 띠(`.pl-sem-note`)로 "○○ 개설 정보로 보여 드려요" 표시. 시간표 제목·저장 학기는 고른 학기 그대로.
 - 문의 이메일은 화면에 안 씀(스팸 우려, 2026-11-12 사용자 요청) → 개인정보처리방침에만. 개인정보처리방침 `/privacy` (`app/privacy/page.tsx`, 수집 항목이 바뀌면 같이 고칠 것).
 - 사용 패턴 분석: `lib/analytics.ts` (PostHog, `NEXT_PUBLIC_POSTHOG_KEY`/`NEXT_PUBLIC_POSTHOG_HOST`(기본 EU) 없으면 no-op, 쿠키 없이 localStorage, 세션 녹화 끔, 메뉴에서 수집 거부 가능).
+  **GA4 (2026-12-07)**: `NEXT_PUBLIC_GA_ID`(G-…)가 있으면 같은 파일에서 gtag.js를 붙여 켠다(없으면 no-op). `track()` 이벤트를 GA4에도 같은 이름으로 보냄(값은 원시값·100자로 자름), 광고 신호·광고 개인화 끔, 수집 거부 시 `ga-disable-{ID}`. GA는 `_ga` 쿠키를 쓰므로 개인정보처리방침에 반영함.
   주요 이벤트: step_view, major_selected, tab_changed, search, filter_toggled, course_added/removed/must, results_computed, condition_changed, image_saved(_bulk), plan_saved, codes_opened, code_copied, kakao_share, menu_*.
   PostHog 프로젝트 설정에서 "Discard client IP data"를 켜야 개인정보처리방침과 일치.
 - 학교 데이터는 연강을 `토 9:00~10:30, 토 10:30~12:00`처럼 쪼개 준다 → 표시·이미지·시간 문자열은 `mergeSlots()`로 합쳐서 그린다.
@@ -372,7 +373,7 @@ web/lib/planner/
 - 학사일정·피드백은 새 디자인 컴포넌트(`PlannerCalendar.tsx` — 데이터는 구버전 `AcademicCalendarTab`의 `EVENTS`를 export해 공유, 2026년 1~7월만 입력돼 있음 / `PlannerFeedback.tsx` — 같은 구글 폼 entry, 학과·학번은 1단계 내 정보를 선택적으로 첨부). 구버전(/old)은 원래 컴포넌트 그대로.
 - **애니메이션 (2026-11-11, 과하지 않게)**: 시간표 전환은 0.12초 페이드만(블록 차례 등장·좌우 밀림은 "눈이 아프다" 피드백으로 뺌), 추천 목록 25ms 차례, 2단계 하단 담은 과목 수·학점이 바뀌면 톡(`.pl-bump`, key로 다시 재생), 버튼·칩 누르면 0.97배, 접는 칸 열릴 때 pl-in. 전부 0.3초 안, `prefers-reduced-motion`이면 꺼짐.
 - **디자인 정리 (2026-11-11, 10가지)**: ① 화면 시간표 = 저장 이미지 모양(세로선 없음, 정시 실선 + 30분 점선, 각진 블록 radius 2px, 요일 머리 제목 서체) ② 글자 기호(‹ › × ▾ ✓ ↻ ✦) → `components/planner/Icon.tsx` SVG 한 벌 ③ 추천 이유는 과목당 2개(+원격)만, 무채색 칩 + 종류별 작은 점 ④ 정렬은 두 칸 탭 버튼(`.pl-seg`), 하루 일정은 스위치(`.pl-switch`, role=switch) ⑤ 2단계 표 행 촘촘하게, "타학과 개설" 회색 배지, 교과구분은 작은 색 태그(`.pl-type`: 필수 빨강·교양·교직·일반선택·그 밖 회색) ⑥ 링크 미리보기 `app/opengraph-image.png`(1200×630, 문구 + 예시 시간표) + `metadataBase`·openGraph ⑦ 1단계 소개 아래 예시 시간표(`lib/planner/sample.ts`, 넓은 화면만) ⑧ 불러오는 중 뼈대(`.pl-skel`, 표·시간표 모양), 빈 화면 아이콘 ⑨ 빈 장바구니: 사용법 3줄 + "N학년 전공 M과목 한꺼번에 담기"(학년 = 학기 연도 − 학번 + 1) ⑩ 다크 모드: 메뉴에서 켬(`knu_planner_theme`, `.pl[data-theme="dark"]` 토큰), 기본은 밝게, 저장 이미지는 항상 밝게.
-- 키보드 접근성(`lib/planner/useDialogKeys.ts`): 열린 창은 Esc로 닫기·Tab 가두기·열 때 첫 입력에 포커스·닫으면 원래 자리로. 과목 표 행은 Tab으로 이동해 Enter/Space로 분반 펼침(`aria-expanded`), 시간표의 분반 고르기 블록도 Enter/Space. 시간대 창은 요일 머리 버튼으로 키보드 선택 가능(칸 하나하나는 마우스·터치).
+- 키보드 접근성(`lib/planner/useDialogKeys.ts`): 열린 창은 Esc로 닫기·Tab 가두기·열 때 첫 입력에 포커스·닫으면 원래 자리로. 과목 표 행 맨 오른쪽 펼침 버튼(`.pl-chev-btn`, `aria-expanded`)으로 Tab·Enter 펼침(행 클릭은 마우스용. 표의 tr에는 aria-expanded를 못 씀), 시간표의 분반 고르기 블록도 Enter/Space. 시간대 창은 요일 머리 버튼으로 키보드 선택 가능(칸 하나하나는 마우스·터치).
 - 결과는 계산에 쓴 groups와 함께 저장한다 (담은 과목이 바뀌는 사이 이전 결과의 picks가 새 groups와 어긋나 크래시 났던 버그 방지).
 - 검증: `npx next build` 후 `next start` + Playwright로 담기→결과→정렬→공강필터→이미지→새로고침 유지, 데스크톱 1440/모바일 390 확인.
 - 남은 일: 이수체계 전 학과 자동 수집, GitHub Actions 수집 cron, PostHog, 보관함 이전(기존 `knu_saved_timetables`), 학사일정/피드백 이식, `/new` → `/` 교체.
@@ -392,6 +393,11 @@ web/lib/planner/
   - 2단계 검색: 과목별 검색 글자를 미리 만들어 두고(`hayOf`) `useDeferredValue`로 표 거르기를 늦춤.
   - 입력칸 `name`·`aria-label`·`autoComplete="off"`·`type="search"`(지우기 ✕는 글자색 마스크), 학과 검색 자동 포커스는 마우스 환경만, 바깥 누르면 닫기는 pointerdown.
   - 모달·목록 `overscroll-behavior: contain`, 버튼 `touch-action: manipulation`, 숫자 tabular-nums, 제목 `text-wrap: balance`, 결과 "2 / 14"는 aria-live, 투어 스포트라이트 transition-all 제거.
+
+## 접근성 점검 (2026-12-07, accessibility-review 스킬 + axe-core)
+- 1·2·3단계, 분반 펼침, 메뉴 × 밝게·다크·휴대폰을 axe(WCAG 2.1 AA + best-practice)로 검사 → 위반 0 (본문 속 링크 "개인정보처리방침"만 24px 미만, 기준상 예외).
+- 고친 것: `--ink-3` 대비(밝게 54→50%, 다크 64→67%, 회색 배지·안내 4.36→4.5 이상), 시간표 "교수님 선택" 칩 배경(흰 25% → 검정 28%, 3.16→4.5+), 다크 '전공필수' 태그 글자, `<main>` 영역 + 3단계 숨은 h1 "내 시간표"(`.pl-sr-only`), 추천 탭 tablist 안의 "다른 추천 보기" 버튼 분리(`.pl-tablist`), 다른 시간표 띠 role list→group, 표 헤더 정렬 버튼·글자 링크 최소 24px.
+- 다시 검사: scratchpad의 axe 스크립트처럼 `axe-core`를 페이지에 넣고 `axe.run` (레포에는 넣지 않음).
 
 ## UI/UX 개선 백로그 (2026-11-11 재정리, 중요도순)
 > 기준: 핵심 흐름(학과 선택 → 과목 담기 → 시간표 고르기 → 저장·공유·수강신청)에 주는 영향 × 사용 빈도. 난이도 하/중/상.

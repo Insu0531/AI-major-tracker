@@ -241,9 +241,9 @@ export default function ResultPanel({
           </div>
         </div>
         {results.length > 1 && (
-          <div className="pl-strip" role="list" aria-label="다른 시간표">
+          <div className="pl-strip" role="group" aria-label="다른 시간표">
             {results.slice(0, 30).map((r, i) => (
-              <button key={i} role="listitem" className="pl-strip-item" aria-current={i === selIdx} onClick={() => onSelect(i)} title={names(i).join(" | ")} aria-label={`${i + 1}번 시간표, ${r.metrics.credit}학점${r.metrics.freeDays ? `, 공강 ${r.metrics.freeDays}일` : ""}`}>
+              <button key={i} className="pl-strip-item" aria-current={i === selIdx} onClick={() => onSelect(i)} title={names(i).join(" | ")} aria-label={`${i + 1}번 시간표, ${r.metrics.credit}학점${r.metrics.freeDays ? `, 공강 ${r.metrics.freeDays}일` : ""}`}>
                 <MiniTimetable items={itemsFor(i)} />
                 <span><b>{i + 1}</b> {r.metrics.credit}학점{r.metrics.freeDays ? ` | 공강 ${r.metrics.freeDays}일` : ""}</span>
               </button>
@@ -303,7 +303,8 @@ export default function ResultPanel({
             </div>
           ) : (
             <>
-              <div className="pl-tabs pl-fill-tabs" role="tablist" aria-label="추천 종류">
+              <div className="pl-tabs pl-fill-tabs">
+                <div role="tablist" aria-label="추천 종류" className="pl-tablist">
                 {REC_TABS.filter((t) => t.key === "gyoyang" || hasMajor).map((t) => (
                   <button key={t.key} role="tab" type="button" className="pl-tab" aria-selected={curTab === t.key} title={t.hint}
                     style={{ "--c": "var(--accent)" } as React.CSSProperties}
@@ -311,6 +312,7 @@ export default function ResultPanel({
                     {t.label}<span className="pl-tab-count">{recs[t.key].length}</span>
                   </button>
                 ))}
+                </div>
                 {canShuffle[curTab] && <button className="pl-btn sm pl-fill-shuffle" onClick={onShuffleRecs}><Icon name="refresh" /> 다른 추천 보기</button>}
               </div>
               <div className="pl-fill-body">

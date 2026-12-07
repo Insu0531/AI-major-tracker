@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 };
 
 const CONTACT = "insu0531@knu.ac.kr";
-const EFFECTIVE = "2026년 11월 11일";
+const EFFECTIVE = "2026년 12월 7일";
 
 // 실제 처리 내용이 바뀌면(분석 도구 추가·보관 기간 변경 등) 이 페이지와 시행일을 함께 고친다.
 export default function PrivacyPage() {
@@ -58,7 +58,7 @@ export default function PrivacyPage() {
                 <td>이용 통계</td>
                 <td>방문한 화면, 버튼 클릭·검색어·필터 선택 등 이용 기록, 무작위 익명 식별자, 브라우저·운영체제·기기 종류, 접속 국가/도시(대략)</td>
                 <td>어떤 기능이 많이 쓰이고 어디서 불편한지 파악해 서비스 개선</td>
-                <td>PostHog, Vercel Analytics</td>
+                <td>PostHog, Google Analytics, Vercel Analytics</td>
               </tr>
               <tr>
                 <td>저장 통계</td>
@@ -75,8 +75,10 @@ export default function PrivacyPage() {
             </tbody>
           </table>
           <p>
-            이용 통계는 개인을 식별하지 않는 방식으로만 수집합니다. 쿠키를 쓰지 않고, 화면 녹화(세션 리플레이)를 하지 않으며,
+            이용 통계는 개인을 식별하지 않는 방식으로만 수집합니다. 화면 녹화(세션 리플레이)를 하지 않으며,
             IP 주소는 대략적인 지역을 계산하는 데만 쓰고 저장하지 않도록 설정합니다.
+            Google Analytics는 다시 방문한 사람을 구분하려고 이 사이트 전용 쿠키(<code>_ga</code>)를 쓰며, 광고·맞춤 광고에는 쓰지 않도록 설정합니다.
+            PostHog는 쿠키 대신 브라우저 저장소의 무작위 식별자를 씁니다.
           </p>
 
           <h2>2. 보유 기간</h2>
@@ -103,6 +105,7 @@ export default function PrivacyPage() {
               <tr><td>Google LLC</td><td>구글 계정 로그인 인증</td><td>미국</td><td>로그인 시 인증 정보</td></tr>
               <tr><td>Vercel Inc.</td><td>웹사이트 호스팅, 방문 통계</td><td>미국</td><td>접속 기록, 방문 통계</td></tr>
               <tr><td>PostHog Inc.</td><td>이용 통계 분석</td><td>EU(독일)</td><td>이용 통계 항목</td></tr>
+              <tr><td>Google LLC</td><td>이용 통계 분석 (Google Analytics)</td><td>미국</td><td>이용 통계 항목, 쿠키 식별자</td></tr>
               <tr><td>Google LLC</td><td>저장 통계·피드백 접수</td><td>미국</td><td>저장 통계, 피드백 내용</td></tr>
               <tr><td>Kakao Corp.</td><td>카카오톡 공유 (공유 버튼을 누른 경우)</td><td>대한민국</td><td>공유 기능 이용 정보</td></tr>
             </tbody>
@@ -111,7 +114,7 @@ export default function PrivacyPage() {
 
           <h2>5. 이용자의 권리와 거부 방법</h2>
           <ul>
-            <li><b>이용 통계 거부</b>: 시간표 화면 오른쪽 위 <b>메뉴 → 사용 통계 보내지 않기</b>를 누르면 이후 이용 통계를 보내지 않습니다. 브라우저의 추적 차단 기능을 써도 됩니다.</li>
+            <li><b>이용 통계 거부</b>: 시간표 화면 오른쪽 위 <b>메뉴 → 사용 통계 보내지 않기</b>를 누르면 이후 이용 통계(PostHog·Google Analytics)를 보내지 않습니다. 브라우저의 추적 차단 기능이나 쿠키 차단을 써도 됩니다.</li>
             <li><b>내 기기 정보 삭제</b>: 브라우저 설정에서 이 사이트의 데이터(사이트 데이터·로컬 저장소)를 삭제하면 모두 지워집니다.</li>
             <li><b>계정 삭제</b>: 메뉴 → <b>회원 탈퇴</b>를 누르면 계정·보관함·친구 관계가 즉시 삭제됩니다. 구글 계정 연결 해제는 구글 계정 설정 → 보안 → 서드파티 앱에서도 할 수 있습니다.</li>
             <li><b>열람·삭제 요청</b>: 피드백으로 보낸 내용의 확인·삭제를 원하면 아래 연락처로 요청해 주세요. 지체 없이 처리합니다.</li>

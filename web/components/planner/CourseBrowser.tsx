@@ -317,9 +317,7 @@ export const CourseRow = memo(function CourseRow({
 
   return (
     <Fragment>
-      <tr className={`pl-tr${item ? " in-cart" : ""}${open ? " open" : ""}`} onClick={onToggleOpen}
-        tabIndex={0} aria-expanded={open} aria-label={`${c.name} 분반 ${open ? "접기" : "펼치기"}`}
-        onKeyDown={(e) => { if ((e.key === "Enter" || e.key === " ") && e.target === e.currentTarget) { e.preventDefault(); onToggleOpen(); } }}>
+      <tr className={`pl-tr${item ? " in-cart" : ""}${open ? " open" : ""}`} onClick={onToggleOpen}>
         <td className="c-add" onClick={(e) => e.stopPropagation()}>
           <button className="pl-add-btn" aria-pressed={!!item} aria-label={item ? `${c.name} 빼기` : `${c.name} 담기`} title={item ? "담기 취소" : "담기"} onClick={() => onSetMode(c.code, item ? null : "maybe")}>
             <Icon name={item ? "check" : "plus"} />
@@ -337,7 +335,13 @@ export const CourseRow = memo(function CourseRow({
         <td className="c-num">{c.credit}</td>
         <td className="c-prof">{profText}</td>
         <td className="c-time">{time}</td>
-        <td className="c-chev" aria-hidden><span className={open ? "up" : ""}><Icon name="down" /></span></td>
+        <td className="c-chev">
+          {/* 행 전체를 눌러도 펼쳐지지만, 키보드·스크린리더는 이 버튼으로 (표의 tr에는 aria-expanded를 쓸 수 없음) */}
+          <button className="pl-chev-btn" aria-expanded={open} aria-label={`${c.name} 분반 ${open ? "접기" : "펼치기"}`}
+            onClick={(e) => { e.stopPropagation(); onToggleOpen(); }}>
+            <span className={open ? "up" : ""}><Icon name="down" /></span>
+          </button>
+        </td>
       </tr>
       {open && (
         <tr className="pl-tr-sub">
