@@ -41,7 +41,7 @@ export default function FriendsPanel({ sems, defaultSem, flash }: { sems: string
   }, [viewing, sem]);
 
   const copy = async (text: string) => {
-    try { await navigator.clipboard.writeText(text); flash("복사했어요"); } catch { flash("복사에 실패했어요"); }
+    try { await navigator.clipboard.writeText(text); flash("복사했어요"); } catch { flash("복사하지 못했어요. 링크를 직접 선택해서 복사해 주세요"); }
   };
 
   const add = async () => {
