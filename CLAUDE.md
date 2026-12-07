@@ -343,6 +343,7 @@ SavedTimetable = { id, name, savedAt, sem: "2026-1", major, majorLabel, entryYea
 - 학기: 계절학기 포함, 시간순(1→여름→2→겨울). `lib/planner/semester.ts`의 `recommendedSem()`이 날짜로 기본 학기 선택(4~6월 여름, 7~9월 2학기, 10~11월 겨울, 12~3월 1학기; 데이터 없으면 직전 학기). 직접 고른 학기는 같은 시기 동안만 유지(`semChosenFor`). 1단계는 연도(데이터 첫 해~지금+4년)·학기 두 칸으로 따로 고르고, 데이터 없는 학기는 "(준비 중)" 표시. 그래도 조회 가능(2026-11-11 요청): `dataSemFor()`가 같은 학기의 가장 최근 해(없으면 직전 학기) 스냅샷을 대신 불러오고, 1단계 안내 + 2·3단계 상단 노란 띠(`.pl-sem-note`)로 "○○ 개설 정보로 보여 드려요" 표시. 시간표 제목·저장 학기는 고른 학기 그대로.
 - 문의 이메일은 화면에 안 씀(스팸 우려, 2026-11-12 사용자 요청) → 개인정보처리방침에만. 개인정보처리방침 `/privacy` (`app/privacy/page.tsx`, 수집 항목이 바뀌면 같이 고칠 것).
 - 사용 패턴 분석: `lib/analytics.ts` (PostHog, `NEXT_PUBLIC_POSTHOG_KEY`/`NEXT_PUBLIC_POSTHOG_HOST`(기본 EU) 없으면 no-op, 쿠키 없이 localStorage, 세션 녹화 끔, 메뉴에서 수집 거부 가능).
+  **GA4 (2026-12-07)**: `NEXT_PUBLIC_GA_ID`(G-…)가 있으면 같은 파일에서 gtag.js를 붙여 켠다(없으면 no-op). `track()` 이벤트를 GA4에도 같은 이름으로 보냄(값은 원시값·100자로 자름), 광고 신호·광고 개인화 끔, 수집 거부 시 `ga-disable-{ID}`. GA는 `_ga` 쿠키를 쓰므로 개인정보처리방침에 반영함.
   주요 이벤트: step_view, major_selected, tab_changed, search, filter_toggled, course_added/removed/must, results_computed, condition_changed, image_saved(_bulk), plan_saved, codes_opened, code_copied, kakao_share, menu_*.
   PostHog 프로젝트 설정에서 "Discard client IP data"를 켜야 개인정보처리방침과 일치.
 - 학교 데이터는 연강을 `토 9:00~10:30, 토 10:30~12:00`처럼 쪼개 준다 → 표시·이미지·시간 문자열은 `mergeSlots()`로 합쳐서 그린다.
