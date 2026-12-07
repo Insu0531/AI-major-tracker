@@ -83,9 +83,9 @@ const pickProfile = (s: Partial<Persisted>) =>
 function loadPersisted(): Persisted {
   const saved = readLocal<Partial<Persisted>>(STATE_KEY, {});
   const profile = pickProfile(saved);
-  // 다시 온 사람(학과를 이미 골라 둔 경우)은 1단계를 건너뛰고 바로 과목 담기부터 (1단계는 상단 단계 표시로 갈 수 있음)
+  // 들어올 때는 늘 1단계부터 (2026-12-07 사용자 요청: 2단계로 바로 가면 헷갈림). 학기·학과·학번은 채워진 채로.
   // 대학원 과목 표시는 1단계 학부/대학원 탭을 그대로 따름
-  return { ...INITIAL, ...profile, conditions: { ...DEFAULT_CONDITIONS }, step: profile.major ? 2 : 1, includeGrad: profile.level === "grad" };
+  return { ...INITIAL, ...profile, conditions: { ...DEFAULT_CONDITIONS }, step: 1, includeGrad: profile.level === "grad" };
 }
 
 const EMPTY_MAP = new Map<string, string>();
