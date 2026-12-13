@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 };
 
 const CONTACT = "insu0531@knu.ac.kr";
-const EFFECTIVE = "2026년 12월 7일";
+const EFFECTIVE = "2026년 12월 13일";
 
 // 실제 처리 내용이 바뀌면(분석 도구 추가·보관 기간 변경 등) 이 페이지와 시행일을 함께 고친다.
 export default function PrivacyPage() {
@@ -55,6 +55,12 @@ export default function PrivacyPage() {
                 <td>Supabase</td>
               </tr>
               <tr>
+                <td>오픈 채팅 (로그인 후 이용 시)</td>
+                <td>무작위 닉네임, 보낸 메시지와 보낸 시각, 신고·숨기기 기록, 이용 제한 기록</td>
+                <td>채팅 제공, 도배·욕설 방지, 신고된 메시지 처리 (구글 이름·이메일은 다른 이용자에게 보이지 않음)</td>
+                <td>Supabase</td>
+              </tr>
+              <tr>
                 <td>이용 통계</td>
                 <td>방문한 화면, 버튼 클릭·검색어·필터 선택 등 이용 기록, 무작위 익명 식별자, 브라우저·운영체제·기기 종류, 접속 국가/도시(대략)</td>
                 <td>어떤 기능이 많이 쓰이고 어디서 불편한지 파악해 서비스 개선</td>
@@ -85,6 +91,7 @@ export default function PrivacyPage() {
           <ul>
             <li>내 기기에 저장된 정보: 이용자가 직접 지우거나 브라우저 데이터를 삭제할 때까지</li>
             <li>계정·보관함·친구 정보: <b>회원 탈퇴 시 즉시 삭제</b> (메뉴 → 회원 탈퇴)</li>
+            <li>오픈 채팅 메시지: 보낸 뒤 <b>7일</b>이 지나면 자동 삭제, 내가 지우거나 회원 탈퇴하면 즉시 삭제. 신고가 쌓여 지워진 메시지는 운영자 확인을 위해 30일 보관 후 삭제</li>
             <li>이용 통계·저장 통계: 수집일로부터 1년이 지나면 삭제</li>
             <li>피드백: 처리 완료 후 1년이 지나면 삭제 (이용자가 요청하면 즉시 삭제)</li>
           </ul>
@@ -101,7 +108,7 @@ export default function PrivacyPage() {
           <table className="pl-doc-table">
             <thead><tr><th>업체</th><th>위탁 업무</th><th>이전 국가</th><th>이전 항목</th></tr></thead>
             <tbody>
-              <tr><td>Supabase Inc.</td><td>로그인, 계정·보관함·친구 데이터 저장</td><td>일본(도쿄 리전) 서버 · 미국 법인</td><td>계정, 보관함·친구 정보</td></tr>
+              <tr><td>Supabase Inc.</td><td>로그인, 계정·보관함·친구·채팅 데이터 저장</td><td>일본(도쿄 리전) 서버 · 미국 법인</td><td>계정, 보관함·친구 정보, 채팅 메시지</td></tr>
               <tr><td>Google LLC</td><td>구글 계정 로그인 인증</td><td>미국</td><td>로그인 시 인증 정보</td></tr>
               <tr><td>Vercel Inc.</td><td>웹사이트 호스팅, 방문 통계</td><td>미국</td><td>접속 기록, 방문 통계</td></tr>
               <tr><td>PostHog Inc.</td><td>이용 통계 분석</td><td>EU(독일)</td><td>이용 통계 항목</td></tr>
@@ -116,7 +123,7 @@ export default function PrivacyPage() {
           <ul>
             <li><b>이용 통계 거부</b>: 시간표 화면 오른쪽 위 <b>메뉴 → 사용 통계 보내지 않기</b>를 누르면 이후 이용 통계(PostHog·Google Analytics)를 보내지 않습니다. 브라우저의 추적 차단 기능이나 쿠키 차단을 써도 됩니다.</li>
             <li><b>내 기기 정보 삭제</b>: 브라우저 설정에서 이 사이트의 데이터(사이트 데이터·로컬 저장소)를 삭제하면 모두 지워집니다.</li>
-            <li><b>계정 삭제</b>: 메뉴 → <b>회원 탈퇴</b>를 누르면 계정·보관함·친구 관계가 즉시 삭제됩니다. 구글 계정 연결 해제는 구글 계정 설정 → 보안 → 서드파티 앱에서도 할 수 있습니다.</li>
+            <li><b>계정 삭제</b>: 메뉴 → <b>회원 탈퇴</b>를 누르면 계정·보관함·친구 관계·채팅 메시지가 즉시 삭제됩니다. 구글 계정 연결 해제는 구글 계정 설정 → 보안 → 서드파티 앱에서도 할 수 있습니다.</li>
             <li><b>열람·삭제 요청</b>: 피드백으로 보낸 내용의 확인·삭제를 원하면 아래 연락처로 요청해 주세요. 지체 없이 처리합니다.</li>
           </ul>
 

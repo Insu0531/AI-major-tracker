@@ -286,6 +286,15 @@ SavedTimetable = { id, name, savedAt, sem: "2026-1", major, majorLabel, entryYea
   초대 링크 `/?invite=코드` → localStorage `knu_pending_invite`에 기억 → 로그인 후 자동 수락. 이 브라우저 보관함은 "계정으로 옮기기"(기존 사이트 저장본은 원본 유지, `knu_planner_migrated_v1`로 숨김).
 - 범위: 로그인·동기화·대표 시간표·친구 추가/보기/삭제·탈퇴. 공강 맞추기는 이번 범위 아님. 친구에게는 과목명·시간·교수님만(사용자 결정).
 
+### 오픈 채팅 (2026-12-13, 사용자 요청 "전체오픈")
+- `supabase/chat.sql`(schema.sql 다음에 Run) + `lib/chat.ts` + `components/planner/ChatPanel.tsx`. 헤더 "채팅" 버튼 → 큰 창(`sheet === "chat"`).
+  켜는 조건: 계정 기능 + `NEXT_PUBLIC_CHAT_LIVE=1`. 꺼져 있으면 버튼 자체가 없음(준비 중 표시도 안 함).
+- 로그인해야 읽기·쓰기, 무작위 닉네임만(구글 이름 안 보임, 하루 3번 바꾸기), 처음 들어올 때 규칙 확인(`knu_chat_rules_ok_v1`).
+- DB 트리거가 300자·2초 1개·1분 10개·금칙어·이용 정지(`chat_bans`)를 막음. 3명 신고 → 삭제(`chat_removed` 30일), 숨기기는 RLS로 그 사람 메시지 안 보이게. 7일 지난 메시지는 새 메시지가 올 때 정리.
+- 실시간: Supabase Realtime postgres_changes(INSERT/DELETE, RLS 적용) + presence("지금 N명"). 지운 메시지는 DELETE 이벤트로 모든 화면에서 사라짐.
+- 한글 입력 중 Enter는 보내지 않음(`isComposing`). 개인정보처리방침에 채팅 항목·보관 기간 추가, 설정 방법은 `supabase/README.md`.
+- 실제 Supabase로는 아직 안 돌려 봄(로컬 PostgreSQL로 권한 시나리오, Playwright로 화면만 가짜 응답으로 확인).
+
 ### 모바일 (≤720px, 2026-11-11 점검)
 - 2단계·3단계는 머리말까지 **한 번에 스크롤**(내부 스크롤 대신) → 과목 표·시간표가 바로 보임. 2단계 필터는 휴대폰에서 처음에 접힘.
 - 입력칸 16px(iPhone 확대 방지), 상단 "로그인·친구 준비 중"은 메뉴로, 3단계 버튼 2열·일괄 이미지 저장 숨김, 모달은 바텀시트, 분반 고르기 창도 화면 아래 시트.
