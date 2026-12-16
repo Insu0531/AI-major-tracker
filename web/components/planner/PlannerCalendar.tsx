@@ -67,7 +67,7 @@ export default function PlannerCalendar() {
         </div>
         <div className="pl-cal-list">
           <div className="pl-label">{sel ? `${+sel.slice(5, 7)}월 ${+sel.slice(8, 10)}일 일정` : `${m + 1}월 일정`} <span className="pl-muted" style={{ fontWeight: 500 }}>{list.length}개</span></div>
-          {list.length === 0 && <div className="pl-hint">일정이 없어요.</div>}
+          {list.length === 0 && <div className="pl-hint">일정 없음</div>}
           {list.map((ev, i) => (
             <div key={i} className="pl-cal-row">
               <span className="pl-cal-dot" data-kind={KIND[ev.color ?? "indigo"]} />

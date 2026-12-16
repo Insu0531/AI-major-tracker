@@ -160,8 +160,7 @@ export default function CourseBrowser(p: Props) {
     <>
       <div className="pl-browse-head">
         <div className="pl-step-head">
-          <h1>어떤 과목을 들을까요?</h1>
-          <p>들을 만한 과목을 넉넉히 담아 두세요. 겹치지 않게 최대한 많이 넣은 시간표를 만들어 드려요.</p>
+          <h1>과목 담기</h1>
         </div>
 
         <div className="pl-tabs" role="tablist" aria-label="구분" data-tour="cats">
@@ -240,10 +239,9 @@ export default function CourseBrowser(p: Props) {
       <div className="pl-scroll">
         <div className="pl-count">
           {searching ? <>전체에서 <b>{filtered.length.toLocaleString()}</b>과목 찾음</> : <><b>{filtered.length.toLocaleString()}</b>과목</>}
-          <span className="pl-muted"> | 과목을 누르면 분반별 교수·시간·정원이 펼쳐져요</span>
         </div>
         {filtered.length === 0 ? (
-          <div className="pl-empty">조건에 맞는 과목이 없어요.<br />다른 탭이나 필터를 바꿔 보세요.</div>
+          <div className="pl-empty">검색 결과 없음</div>
         ) : (
           <table className="pl-table">
             <thead>
@@ -326,7 +324,7 @@ export const CourseRow = memo(function CourseRow({
         <td className="c-name">
           <span className="pl-cname">{c.name}</span>
           {showCategory && c.category !== "other" && <span className={`pl-badge cat-${c.category}`}>{CATEGORY_LABEL[c.category]}</span>}
-          {otherDept && <span className="pl-badge pl-badge-other" title="우리 과 이수체계 과목이에요. 다른 학과에서 연 분반도 포함돼 있어요">타학과 개설</span>}
+          {otherDept && <span className="pl-badge pl-badge-other" title="타학과 개설 분반 포함">타학과 개설</span>}
           {c.tags.filter((t) => t === "SDG" || t === "인문교양").map((t) => <span key={t} className="pl-badge">{t}</span>)}
           <span className="pl-mobile-meta">{[types.join(", "), c.grade && c.grade !== "*" ? `${c.grade}학년` : "", `${c.credit}학점`, time].filter(Boolean).join(" | ")}</span>
         </td>
@@ -378,7 +376,6 @@ export const CourseRow = memo(function CourseRow({
                   </div>
                 );
               })}
-              <div className="pl-hint">‘이 분반으로 고정’하면 이 과목은 시간표에 <b>반드시 이 분반으로</b> 들어가고, ‘이 분반 제외’하면 이 분반은 빼고 만들어요. 아직 안 담은 과목이면 자동으로 담겨요.</div>
             </div>
           </td>
         </tr>

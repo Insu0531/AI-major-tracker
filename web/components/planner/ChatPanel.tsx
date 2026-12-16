@@ -21,8 +21,7 @@ export default function ChatPanel({ myId, flash }: { myId: string | null; flash:
   if (!myId) {
     return (
       <div className="pl-modal-body pl-chat-gate">
-        <p>경북대 학생끼리 시간표·수강신청 이야기를 나누는 곳이에요. 대화는 <b>구글 로그인</b> 후에 보고 쓸 수 있어요.</p>
-        <p className="pl-hint">채팅에서는 구글 이름 대신 무작위 닉네임(예: 졸린 다람쥐 0412)으로 보여요.</p>
+        <p>로그인 후 이용할 수 있습니다. 닉네임은 무작위로 정해집니다.</p>
         <button className="pl-btn primary lg" onClick={() => { track("login_clicked", { from: "chat" }); void signInWithGoogle(); }}>구글로 로그인</button>
       </div>
     );
@@ -32,12 +31,12 @@ export default function ChatPanel({ myId, flash }: { myId: string | null; flash:
       <div className="pl-modal-body pl-chat-gate">
         <b>들어가기 전에</b>
         <ul className="pl-chat-rules">
-          <li>닉네임은 무작위로 정해지고, 구글 이름·이메일은 보이지 않아요.</li>
-          <li>욕설, 비하, 광고, 연락처·학번 같은 개인정보는 쓰지 말아 주세요.</li>
-          <li>서로 다른 3명이 신고한 메시지는 바로 지워지고, 반복되면 채팅을 이용할 수 없어요.</li>
-          <li>대화는 7일 뒤 자동으로 지워져요.</li>
+          <li>닉네임은 무작위로 정해지며 이름·이메일은 공개되지 않습니다.</li>
+          <li>욕설, 비하, 광고, 개인정보(연락처·학번) 게시 금지</li>
+          <li>신고 3회 시 메시지 삭제, 반복 시 이용 제한</li>
+          <li>대화는 7일 후 자동 삭제</li>
         </ul>
-        <button className="pl-btn primary lg" onClick={() => { writeLocal(RULES_KEY, true); setRulesOk(true); track("chat_rules_ok"); }}>확인했어요</button>
+        <button className="pl-btn primary lg" onClick={() => { writeLocal(RULES_KEY, true); setRulesOk(true); track("chat_rules_ok"); }}>확인</button>
       </div>
     );
   }
@@ -134,12 +133,12 @@ function ChatRoom({ myId, flash }: { myId: string; flash: (m: string) => void })
       } else if (what === "report") {
         const gone = await reportMessage(m.id);
         if (gone) setMsgs((prev) => prev?.filter((x) => x.id !== m.id) ?? prev);
-        flash(gone ? "신고가 쌓여서 메시지를 지웠어요" : "신고했어요. 3명이 신고하면 지워져요");
+        flash(gone ? "삭제되었습니다" : "신고되었습니다");
       } else {
-        if (!window.confirm(`${m.nick}님의 메시지를 앞으로 안 볼까요? 메뉴의 "숨긴 사람 다시 보기"로 되돌릴 수 있어요.`)) return;
+        if (!window.confirm(`${m.nick}님을 차단하시겠습니까?`)) return;
         await blockAuthor(m.id);
         setMsgs((prev) => prev?.filter((x) => x.user_id !== m.user_id) ?? prev);
-        flash(`${m.nick}님의 메시지를 숨겼어요`);
+        flash("차단되었습니다");
       }
       track(`chat_${what}`);
     } catch (e) { flash((e as Error).message); }
@@ -158,14 +157,14 @@ function ChatRoom({ myId, flash }: { myId: string; flash: (m: string) => void })
           }}>바꾸기</button>
         </span>
         <button className="pl-link" onClick={async () => {
-          try { await clearBlocks(); const m = await loadMessages(); setMsgs(m); setMore(m.length >= CHAT_PAGE); flash("숨긴 사람의 메시지를 다시 보여 드려요"); }
+          try { await clearBlocks(); const m = await loadMessages(); setMsgs(m); setMore(m.length >= CHAT_PAGE); flash("차단이 해제되었습니다"); }
           catch (e) { flash((e as Error).message); }
-        }}>숨긴 사람 다시 보기</button>
+        }}>차단 해제</button>
       </div>
 
       <div className="pl-chat-list" ref={listRef} onScroll={onScroll} role="log" aria-live="polite" aria-label="채팅 메시지">
         {msgs === null ? <div className="pl-empty">불러오는 중…</div>
-          : msgs.length === 0 ? <div className="pl-empty">아직 대화가 없어요. 첫 메시지를 남겨 보세요.</div>
+          : msgs.length === 0 ? <div className="pl-empty">메시지 없음</div>
           : (
             <>
               {more && <button className="pl-btn sm pl-chat-older" onClick={loadOlder}>이전 대화 더 보기</button>}
@@ -189,7 +188,7 @@ function ChatRoom({ myId, flash }: { myId: string; flash: (m: string) => void })
                             ? <button className="pl-btn sm" onClick={() => act(m, "delete")}>삭제</button>
                             : <>
                                 <button className="pl-btn sm" onClick={() => act(m, "report")}>신고</button>
-                                <button className="pl-btn sm" onClick={() => act(m, "block")}>이 사람 숨기기</button>
+                                <button className="pl-btn sm" onClick={() => act(m, "block")}>차단</button>
                               </>}
                         </div>
                       )}

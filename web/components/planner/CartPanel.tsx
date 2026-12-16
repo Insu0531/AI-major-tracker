@@ -30,12 +30,7 @@ export function CartList({
   if (cart.length === 0) {
     return (
       <div className="pl-cart-empty">
-        <div className="pl-empty">아직 담은 과목이 없어요.<br />목록에서 <b>+</b>를 눌러 담아 보세요.</div>
-        <ol className="pl-cart-steps">
-          <li>들을 만한 과목을 <b>넉넉히</b> 담아요</li>
-          <li><b>시간표 보기</b>를 누르면 겹치지 않게 짜 드려요</li>
-          <li>마음에 드는 시간표를 저장하거나 공유해요</li>
-        </ol>
+        <div className="pl-empty">담은 과목 없음</div>
         {emptyExtra}
       </div>
     );
@@ -101,14 +96,14 @@ export function ConditionsPanel({
     <>
       <div className="pl-cond-block" data-tour="must">
         <div className="pl-label">꼭 넣을 과목</div>
-        <div className="pl-hint" style={{ marginBottom: 8 }}>고르면 이 과목이 들어간 시간표만 보여 줘요.</div>
+        
         <div className="pl-chips">
           {cart.map((i) => {
             const course = courseByCode.get(i.code);
             if (!course) return null;
             return (
               <button key={i.code} className="pl-chip" aria-pressed={i.mode === "must" || !!i.pinned}
-                title={i.pinned ? "분반을 고정한 과목은 항상 들어가요. 빼려면 과목 담기에서 고정을 해제하세요" : undefined}
+                title={i.pinned ? "고정된 분반" : undefined}
                 onClick={() => { if (!i.pinned) onSetMode(i.code, i.mode === "must" ? "maybe" : "must"); }}>
                 {course.name.replace(/\s*\(.*?\)\s*$/, "")}{i.pinned ? " (고정)" : ""}
               </button>
@@ -229,7 +224,7 @@ function ProfChooser({
   return (
     <div className="pl-cond-block">
       <div className="pl-label">교수님</div>
-      <div className="pl-hint" style={{ marginBottom: 8 }}>한 번 누르면 <b className="pl-prof-legend inc">꼭 듣기</b>, 두 번 누르면 <b className="pl-prof-legend exc">피하기</b>, 세 번이면 해제예요.</div>
+      <div className="pl-hint" style={{ marginBottom: 8 }}>누를 때마다 <b className="pl-prof-legend inc">꼭 듣기</b> → <b className="pl-prof-legend exc">피하기</b> → 해제</div>
       <div className="pl-chips">
         {shown.map((p) => {
           const state = include.includes(p) ? "inc" : exclude.includes(p) ? "exc" : "";

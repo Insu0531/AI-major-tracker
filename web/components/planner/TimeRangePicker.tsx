@@ -159,7 +159,7 @@ export default function TimeRangePicker({
             </div>
           )}
           <div className="pl-hint">
-            {mode === "block" ? "칠한 시간에 걸리는 분반은 시간표에 넣지 않아요." : "칠한 시간대마다 그 안에 수업이 하나라도 있는 시간표만 보여 줘요. (다 채울 필요는 없어요)"} 칸을 누르거나 끌어서 칠하고, 칠한 칸을 다시 누르면 지워져요. 요일(또는 ○ 공강)을 누르면 그 요일 전체를 칠해요. 칠하면 바로 반영돼요.
+            {mode === "block" ? "" : "칠한 시간대마다 수업 1개 이상. "}누르거나 끌어서 칠하기, 요일을 누르면 하루 전체
           </div>
           <div
             className="pl-trp-grid"
