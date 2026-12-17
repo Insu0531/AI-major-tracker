@@ -62,7 +62,7 @@ export default function MajorPicker({
             className="pl-field" type="search" name="major-search" aria-label="학과 검색" autoComplete="off"
             placeholder="학과 검색…" value={q} onChange={(e) => setQ(e.target.value)} />
           <div className="pl-pop-list">
-            {list.length === 0 && <div className="pl-empty">찾는 학과가 없어요</div>}
+            {list.length === 0 && <div className="pl-empty">검색 결과 없음</div>}
             {list.map((m) => (
               <button key={m.key} type="button" aria-current={m.key === value} onClick={() => { onChange(m.key); setOpen(false); }}>
                 {m.label}{m.auto && !m.level && <span className="pl-badge" style={{ marginLeft: 6 }}>신규</span>}

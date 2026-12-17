@@ -141,7 +141,7 @@ export default function ResultPanel({
   if (cartEmpty) {
     return (
       <div className="pl-empty">
-        담은 과목이 없어요.<br />
+        담은 과목 없음<br />
         <button className="pl-btn" style={{ marginTop: 12 }} onClick={onBack}>과목 담으러 가기</button>
       </div>
     );
@@ -153,7 +153,7 @@ export default function ResultPanel({
         <div className="pl-rec-name">{r.course.name} <span className="pl-muted">{r.course.credit}학점</span></div>
         <div className="pl-rec-meta">{formatSlots(r.section.slots)} | {r.section.profs.join(", ") || "교수 미정"}{r.section.room ? ` | ${r.section.room}` : ""}</div>
       </div>
-      <button className="pl-btn sm" aria-pressed="true" onClick={() => onRemoveRec(r.course.code)} title="누르면 담은 과목에서 빼요"><Icon name="check" /> 담음 | 빼기</button>
+      <button className="pl-btn sm" aria-pressed="true" onClick={() => onRemoveRec(r.course.code)} title="빼기"><Icon name="check" /> 담음 | 빼기</button>
     </div>
   ));
   const emptyWithAdded = (msg: React.ReactNode) => (
@@ -164,7 +164,7 @@ export default function ResultPanel({
           <div className="pl-hint">어떤 조건을 풀면 되는지 찾는 중…</div>
         ) : relaxations.length > 0 ? (
           <>
-            <div className="pl-label">이 조건 하나만 풀면 시간표가 생겨요</div>
+            <div className="pl-label">이 조건 끄기</div>
             <div className="pl-chips">
               {relaxations.map((r) => (
                 <button key={r.key} className="pl-chip pl-relax-btn" onClick={() => onRelax(r)}>
@@ -174,29 +174,29 @@ export default function ResultPanel({
             </div>
           </>
         ) : (
-          <div className="pl-hint">조건 하나만 풀어서는 안 돼요. 담은 과목끼리 시간이 겹치는지 확인하거나 조건을 여러 개 풀어 보세요.</div>
+          <div className="pl-hint">조건 하나로는 해결 안 됨</div>
         )}
       </div>
       {addedRecs.length > 0 && (
         <div className="pl-recs pl-empty-added">
-          <div className="pl-list-title">방금 담은 과목 <span className="pl-muted" style={{ fontWeight: 500 }}>| 빼면 이 과목 없이 다시 짜 드려요</span></div>
+          <div className="pl-list-title">방금 담은 과목</div>
           {addedList}
         </div>
       )}
     </>
   );
   if (response?.emptyMust.length) {
-    return emptyWithAdded(<>꼭 넣을 과목 중 조건에 맞는 분반이 없는 과목이 있어요.<br /><b>{response.emptyMust.join(", ")}</b><br />시간대·교수님 조건이나 제외한 분반을 확인해 주세요.</>);
+    return emptyWithAdded(<>들어갈 분반 없음: <b>{response.emptyMust.join(", ")}</b></>);
   }
   if (response && !running && results.length === 0) {
-    return emptyWithAdded(<>조건을 모두 만족하는 시간표가 없어요.<br />{addedRecs.length > 0 ? "방금 담은 과목 때문일 수 있어요. 아래에서 빼 보세요." : "꼭 넣을 과목끼리 시간이 겹치거나, 학점·시간대 조건이 너무 좁을 수 있어요."}</>);
+    return emptyWithAdded(<>조건에 맞는 시간표 없음</>);
   }
   if (!view || !m) return (
     // 시간표 모양 뼈대 + 안내
     <div className="pl-skel pl-skel-tt" role="status" aria-label="시간표를 만드는 중">
       <div className="pl-skel-bar w40" />
       <div className="pl-skel-grid">{Array.from({ length: 5 }, (_, i) => <span key={i} style={{ ["--i" as string]: i }} />)}</div>
-      <div className="pl-hint" style={{ textAlign: "center" }}>겹치지 않는 시간표를 찾는 중이에요…</div>
+      <div className="pl-hint" style={{ textAlign: "center" }}>계산 중…</div>
     </div>
   );
 
@@ -253,12 +253,12 @@ export default function ResultPanel({
         )}
         <div className="pl-jumps">
           <button className="pl-rec-jump" onClick={() => { toggleFill(true); setTimeout(() => document.getElementById("pl-fill")?.scrollIntoView({ behavior: "smooth", block: "start" }), 30); }}>
-            <Icon name="spark" /> <i className="pl-rec-label"><small className="pl-hide-mobile">내 시간표 </small>맞춤 추천<small className="pl-hide-mobile"> 받기</small></i>
+            <i className="pl-rec-label">빈 시간 채우기</i>
             <em>{hasMajor ? <>전공 <b>{recs.major.length}</b> | </> : null}교양 <b>{recs.gyoyang.length}</b>개<small className="pl-hide-mobile"> | 과목 검색</small></em>
           </button>
         </div>
         {response?.truncated && (
-          <div className="pl-hint">조합이 너무 많아 일부만 살펴봤어요. 학점 범위를 좁히면 더 정확해져요.</div>
+          <div className="pl-hint">조합이 많아 일부만 계산했습니다.</div>
         )}
       </div>
       <div className="pl-scroll">
@@ -268,13 +268,10 @@ export default function ResultPanel({
             choices={Object.fromEntries(view.items.map((i) => [i.code, { options: i.options, chosen: i.chosen, decided: i.decided }]))}
             onChoose={onChoose}
           />
-          {view.items.some((i) => i.options.length > 1 && !i.decided) && (
-            <div className="pl-hint" style={{ marginTop: 8 }}>‘교수님 선택’이 붙은 과목은 블록에 마우스를 올리거나 눌러 분반을 고를 수 있어요.</div>
-          )}
         </div>
         <div className="pl-recs pl-fill" id="pl-fill" data-tour="recs">
           <button className="pl-list-title pl-recs-title pl-fill-toggle" aria-expanded={fillOpen} onClick={() => toggleFill(!fillOpen)}>
-            <span>내 시간표 맞춤 추천 <span className="pl-muted" style={{ fontWeight: 500 }}>| {hasMajor ? `전공 ${recs.major.length} | ` : ""}교양 {recs.gyoyang.length} | 과목 검색</span></span>
+            <span>빈 시간 채우기 <span className="pl-muted" style={{ fontWeight: 500 }}>| {hasMajor ? `전공 ${recs.major.length} | ` : ""}교양 {recs.gyoyang.length} | 과목 검색</span></span>
             <span className="pl-muted">{fillOpen ? "접기" : "펼치기"} <Icon name={fillOpen ? "up" : "down"} /></span>
           </button>
           {fillOpen && <>
@@ -297,7 +294,7 @@ export default function ResultPanel({
               <div className="pl-fill-sub">빈 시간에 들어가는 분반 <span className="pl-muted">{new Set(searchRecs.map((r) => r.course.code)).size}과목 | {searchRecs.length}개 분반</span></div>
               {searchRecs.length > 0
                 ? searchRecs.map((r, i) => <RecRow key={r.section.id} r={r} i={i} onAdd={onAddRec} showSection cont={i > 0 && searchRecs[i - 1].course.code === r.course.code} />)
-                : <div className="pl-hint pl-fill-none">검색한 과목 중 지금 시간표 빈 시간(공강·시간대·학점 조건 포함)에 들어가는 분반이 없어요. 아래 목록에서 직접 담으면 시간표를 다시 짜 드려요.</div>}
+                : <div className="pl-hint pl-fill-none">빈 시간에 맞는 분반 없음</div>}
               <div className="pl-fill-sub">전체 검색 결과</div>
               {quickAdd(q)}
             </div>
@@ -319,13 +316,13 @@ export default function ResultPanel({
                 {curTab === "major" && <div className="pl-fill-sub">지금 시간표 빈 시간에 들어가는 분반</div>}
                 {recs[curTab].length === 0 && (
                   <div className="pl-hint pl-fill-none">
-                    {curTab === "major" ? "빈 시간에 그대로 들어가는 전공 과목은 없어요. 아래에서 담아 보면 다른 과목 분반을 바꿔 가며 다시 짜 드려요." : "지금 조건으로 빈 시간에 들어가는 교양이 없어요. 최대 학점이나 시간대 조건을 바꿔 보세요."}
+                    {curTab === "major" ? "빈 시간에 맞는 전공 없음" : "빈 시간에 맞는 교양 없음"}
                   </div>
                 )}
                 {recs[curTab].map((r, i) => <RecRow key={r.section.id} r={r} i={i} onAdd={onAddRec} />)}
                 {curTab === "major" && (
                   <>
-                    <div className="pl-fill-sub">다른 전공 과목 <span className="pl-muted">| 시간이 겹쳐도 담으면 시간표를 다시 짜 드려요</span></div>
+                    <div className="pl-fill-sub">다른 전공 과목</div>
                     {quickAdd("", majorMore.filter((c) => !recs.major.some((r) => r.course.code === c.code)))}
                   </>
                 )}

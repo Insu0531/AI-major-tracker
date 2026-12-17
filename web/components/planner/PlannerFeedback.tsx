@@ -17,9 +17,9 @@ export default function PlannerFeedback({ majorLabel, entryYear }: { majorLabel:
   const [err, setErr] = useState("");
 
   const send = async () => {
-    if (!category) return setErr("어떤 내용인지 골라 주세요.");
-    if (!content.trim() && category !== "응원") return setErr("내용을 적어 주세요.");
-    if (!agreed) return setErr("개인정보 수집·이용에 동의해 주세요.");
+    if (!category) return setErr("분류를 선택해 주세요.");
+    if (!content.trim() && category !== "응원") return setErr("내용을 입력해 주세요.");
+    if (!agreed) return setErr("동의가 필요합니다.");
     setErr("");
     setStatus("sending");
     const body = new FormData();
@@ -41,8 +41,7 @@ export default function PlannerFeedback({ majorLabel, entryYear }: { majorLabel:
     return (
       <div className="pl-fb pl-fb-done">
         <div className="pl-fb-check" aria-hidden><Icon name="check" /></div>
-        <b>보내 주셔서 고마워요!</b>
-        <div className="pl-hint">꼼꼼히 읽고 서비스에 반영할게요.</div>
+        <b>전송되었습니다.</b>
         <button className="pl-btn" onClick={() => setStatus("idle")}>하나 더 보내기</button>
       </div>
     );
@@ -50,9 +49,8 @@ export default function PlannerFeedback({ majorLabel, entryYear }: { majorLabel:
 
   return (
     <div className="pl-fb">
-      <div className="pl-hint">버그, 기능 제안, 응원 무엇이든 좋아요. 답장이 필요하면 내용에 연락처를 남겨 주세요.</div>
       <div>
-        <div className="pl-label">어떤 내용인가요?</div>
+        <div className="pl-label">분류</div>
         <div className="pl-chips">
           {CATEGORIES.map((c) => <button key={c} className="pl-chip" aria-pressed={category === c} onClick={() => setCategory(c)}>{c}</button>)}
         </div>
@@ -60,7 +58,7 @@ export default function PlannerFeedback({ majorLabel, entryYear }: { majorLabel:
       <div>
         <div className="pl-label">내용</div>
         <textarea className="pl-field pl-fb-text" rows={6} value={content} onChange={(e) => setContent(e.target.value)}
-          placeholder={category === "버그 신고" ? "어느 화면에서 무엇을 눌렀을 때 어떻게 됐는지 적어 주세요" : "자유롭게 적어 주세요"} />
+          placeholder="내용을 입력하세요" />
       </div>
       <label className="pl-fb-check-row">
         <input type="checkbox" checked={withProfile} onChange={(e) => setWithProfile(e.target.checked)} />
@@ -71,10 +69,10 @@ export default function PlannerFeedback({ majorLabel, entryYear }: { majorLabel:
       </div>
       <label className="pl-fb-check-row">
         <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} />
-        개인정보 수집·이용에 동의해요
+        개인정보 수집·이용 동의
       </label>
       {err && <div className="pl-fb-err" role="alert">{err}</div>}
-      {status === "error" && <div className="pl-fb-err" role="alert">보내지 못했어요. 잠시 후 다시 시도해 주세요.</div>}
+      {status === "error" && <div className="pl-fb-err" role="alert">전송에 실패했습니다.</div>}
       <button className="pl-btn primary lg" disabled={status === "sending"} onClick={send}>{status === "sending" ? "보내는 중…" : "보내기"}</button>
     </div>
   );

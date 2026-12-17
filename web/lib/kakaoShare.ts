@@ -22,7 +22,7 @@ export function shareToKakao() {
   if (!kakao?.isInitialized?.()) return;
   kakao.Share.sendDefault({
     objectType: "text",
-    text: "KNU 시간표 마법사\n\n과목을 담기만 하면 겹치지 않는 시간표를\n알아서 짜 드려요. 전공·교양·교직 모두.",
+    text: "KNU 시간표 마법사\n\n경북대 시간표 자동 생성",
     link: { mobileWebUrl: SITE_URL, webUrl: SITE_URL },
   });
 }

@@ -57,7 +57,7 @@ export default function QuickAdd({
 
   if (!list && !q.trim()) return null;
   return results.length === 0 ? (
-    <div className="pl-hint" style={{ padding: "12px 0" }}>{list ? "더 담을 전공 과목이 없어요." : "찾는 과목이 없어요."}</div>
+    <div className="pl-hint" style={{ padding: "12px 0" }}>{list ? "없음" : "검색 결과 없음"}</div>
   ) : (
     <div className="pl-quick-results">
       <table className="pl-table pl-table-mini">

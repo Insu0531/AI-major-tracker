@@ -179,7 +179,7 @@ export default function Planner() {
     if (!loggedIn) { const t = setTimeout(() => setModal("invite"), 0); return () => clearTimeout(t); }
     writeLocal(INVITE_KEY, "");
     acceptInvite(code)
-      .then((name) => { flash(`${name}님과 친구가 됐어요`); track("friend_added", { via: "link" }); })
+      .then((name) => { flash(`${name}님과 친구가 되었습니다`); track("friend_added", { via: "link" }); })
       .catch((e: Error) => flash(e.message));
   }, [loggedIn, flash]);
 
@@ -195,7 +195,7 @@ export default function Planner() {
       } catch { /* 하나 실패해도 나머지 계속 */ }
     }
     track("plans_migrated", { count: moved });
-    flash(`${moved}개를 계정으로 옮겼어요`);
+    flash(`${moved}개를 옮겼습니다`);
     reloadPlans();
   };
   const [preview, setPreview] = useState<SavedPlan | null>(null);
@@ -399,7 +399,7 @@ export default function Planner() {
   const addGradeMajors = () => {
     setSt((s) => ({ ...s, cart: [...s.cart, ...gradeMajors.filter((c) => !s.cart.some((i) => i.code === c.code)).map((c) => ({ code: c.code, mode: "maybe" as const, pinned: null, excluded: [] }))] }));
     track("grade_majors_added", { grade: myGrade, n: gradeMajors.length });
-    flash(`${myGrade}학년 전공 ${gradeMajors.length}과목을 담았어요`);
+    flash(`${gradeMajors.length}과목 담김`);
   };
   /** 전공 추천 탭 아래 "다른 전공 과목": 안 담은 내 전공·복수전공 과목 전부 (시간이 겹쳐도 담아 볼 수 있게) */
   const majorMore = useMemo(() => {
@@ -446,7 +446,7 @@ export default function Planner() {
     setRecAdded((a) => ({ ...a, [r.course.code]: r.section.id }));
     const tab = recs.major.includes(r) ? "major" : recs.gyoyang.includes(r) ? "gyoyang" : "search";
     track("rec_added", { code: r.course.code, name: r.course.name, reasons: r.reasons, tab, rank: tab === "search" ? 0 : recs[tab].indexOf(r) + 1 });
-    flash(`${r.course.name}을(를) 담았어요`);
+    flash(`${r.course.name} 담김`);
   };
 
   const majorLabel = st.major ? labelOf(st.major) : "";
@@ -454,23 +454,23 @@ export default function Planner() {
   /** 지금 시간표 이미지를 카카오톡 피드 카드로 공유 (안 되면 기본 공유 창 → 그것도 안 되면 이미지 저장) */
   const doKakao = async (items: TimetableItem[] = view?.items ?? [], cardTitle = title, fileName = title) => {
     if (!items.length) return;
-    flash("공유할 이미지를 만드는 중이에요");
+    flash("이미지 생성 중…");
     try {
       const png = await renderTimetablePng(items);
       const how = await shareTimetableImage(png, {
         // 카드: 제목 "2026년 2학기 시간표", 설명은 두 줄 — "전자공학부 인공지능전공" / "KNU 시간표 마법사에서 만들었어요"
         title: cardTitle,
-        description: [majorLabel, "KNU 시간표 마법사에서 만들었어요"].filter(Boolean).join("\n"),
+        description: [majorLabel, "KNU 시간표 마법사"].filter(Boolean).join("\n"),
         fileName,
       }, (reason) => {
         // 조용히 넘어가면 원인을 알 수 없어서(2026-11-11 실제 발생) 안내 + 기록
-        flash("카카오톡 카드 공유가 안 돼서 기본 공유 창(사진)으로 보내요");
+        flash("카카오톡 공유에 실패해 사진으로 공유합니다");
         track("kakao_share_failed", { reason: reason.slice(0, 120) });
       });
       track("timetable_shared", { how, courses: items.length });
-      if (how === "download") { await doImage(items); flash("공유할 수 없어 이미지로 저장했어요"); }
+      if (how === "download") { await doImage(items); flash("이미지로 저장되었습니다"); }
     } catch {
-      flash("공유하지 못했어요. 이미지로 저장해서 보내 주세요");
+      flash("공유에 실패했습니다");
     }
   };
 
@@ -520,14 +520,14 @@ export default function Planner() {
         const saved = await addCloudPlan({ name, sem: st.sem, items });
         if (saveFeatured) await setFeatured(saved.id);
       } catch (e) { flash((e as Error).message); return false; }
-    } else if (!savePlan({ name, sem: st.sem, items })) { flash("브라우저 저장 공간이 부족해 저장하지 못했어요. 보관함에서 안 쓰는 시간표를 지워 주세요"); return false; }
+    } else if (!savePlan({ name, sem: st.sem, items })) { flash("저장 공간이 부족합니다"); return false; }
     setSavedSig(viewSig);
     logSave("라이브러리 저장");
     track("plan_saved", { courses: view.items.length, cloud: loggedIn, featured: loggedIn && saveFeatured });
     reloadPlans();
     setModal(null);
     setSaveName("");
-    flash(loggedIn && saveFeatured ? "저장하고 대표 시간표로 정했어요" : "보관함에 저장했어요");
+    flash(loggedIn && saveFeatured ? "대표 시간표로 저장되었습니다" : "저장되었습니다");
     return true;
   };
 
@@ -555,7 +555,7 @@ export default function Planner() {
   }, [dirty]);
 
   const copy = async (text: string) => {
-    try { await navigator.clipboard.writeText(text); flash("복사했어요"); track("code_copied"); } catch { flash("복사하지 못했어요. 코드를 직접 선택해서 복사해 주세요"); }
+    try { await navigator.clipboard.writeText(text); flash("복사되었습니다"); track("code_copied"); } catch { flash("복사에 실패했습니다"); }
   };
 
   const sems = index ? sortSems(Object.keys(index.semesters)) : [];
@@ -577,7 +577,7 @@ export default function Planner() {
     reloadPlans();
   };
   const doDelete = async (p: SavedPlan) => {
-    if (!window.confirm(`'${p.name}'을(를) 보관함에서 삭제할까요? 되돌릴 수 없어요.`)) return;
+    if (!window.confirm(`'${p.name}'을(를) 삭제하시겠습니까?`)) return;
     if (p.cloud) await deleteCloudPlan(p.id).catch((e: Error) => flash(e.message));
     else deletePlan(p);
     reloadPlans();
@@ -586,7 +586,7 @@ export default function Planner() {
     try {
       if (p.featured) await unsetFeatured(p.id); else await setFeatured(p.id);
       track("featured_set", { on: !p.featured });
-      flash(p.featured ? "대표 시간표를 해제했어요" : `${semLabel(p.sem)} 대표 시간표로 정했어요`);
+      flash(p.featured ? "해제되었습니다" : "대표 시간표로 설정되었습니다");
     } catch (e) { flash((e as Error).message); }
     reloadPlans();
   };
@@ -667,24 +667,24 @@ export default function Planner() {
                     )}
                     {step > 1 && <button onClick={() => { setMenuOpen(false); setTour(true); }}>사용법 보기</button>}
                     {!accountsEnabled() && (
-                      <button onClick={() => { setMenuOpen(false); flash("구글 로그인과 친구 기능은 준비 중이에요"); track("soon_clicked", { feature: "account" }); }}>로그인/친구 (준비 중)</button>
+                      <button onClick={() => { setMenuOpen(false); flash("준비 중"); track("soon_clicked", { feature: "account" }); }}>로그인/친구 (준비 중)</button>
                     )}
                     <button onClick={() => { setMenuOpen(false); toggleTheme(); }}>{theme === "dark" ? "밝은 화면으로" : "다크 모드"}</button>
                     <button onClick={() => { setMenuOpen(false); setSheet("calendar"); track("menu_calendar"); }}>학사일정</button>
                     <button onClick={() => { setMenuOpen(false); setSheet("feedback"); track("menu_feedback"); }}>피드백/응원</button>
                     <button onClick={() => { setMenuOpen(false); shareToKakao(); track("kakao_share"); }}>카카오톡으로 공유</button>
                     <a href="/privacy" target="_blank" rel="noopener">개인정보처리방침</a>
-                    {loggedIn && <button onClick={async () => { setMenuOpen(false); await signOut(); setCloudPlans([]); setMe(null); flash("로그아웃했어요"); }}>로그아웃</button>}
+                    {loggedIn && <button onClick={async () => { setMenuOpen(false); await signOut(); setCloudPlans([]); setMe(null); flash("로그아웃되었습니다"); }}>로그아웃</button>}
                     {loggedIn && (
                       <button onClick={async () => {
                         setMenuOpen(false);
-                        if (!window.confirm("회원 탈퇴하면 계정에 저장한 시간표와 친구 관계가 모두 바로 삭제되고 되돌릴 수 없어요. 탈퇴할까요?")) return;
-                        try { await deleteAccount(); setCloudPlans([]); setMe(null); flash("탈퇴했어요. 그동안 고마웠어요"); }
+                        if (!window.confirm("시간표와 친구 목록이 모두 삭제되며 복구할 수 없습니다. 탈퇴하시겠습니까?")) return;
+                        try { await deleteAccount(); setCloudPlans([]); setMe(null); flash("탈퇴되었습니다"); }
                         catch (e) { flash((e as Error).message); }
                       }}>회원 탈퇴</button>
                     )}
                     {analyticsEnabled() && (
-                      <button onClick={() => { const next = !optOut; setOptOut(next); setOptOutState(next); flash(next ? "사용 통계를 보내지 않아요" : "사용 통계 보내기를 다시 켰어요"); }}>
+                      <button onClick={() => { const next = !optOut; setOptOut(next); setOptOutState(next); flash(next ? "사용 통계 끔" : "사용 통계 켬"); }}>
                         사용 통계 {optOut ? "보내기 켜기" : "보내지 않기"}
                       </button>
                     )}
@@ -697,7 +697,7 @@ export default function Planner() {
       </header>
       {step > 1 && fallbackSem && st.sem && (
         <div className="pl-sem-note" role="status">
-          {semLabel(st.sem)} 개설 정보가 아직 없어 <b>{semLabel(fallbackSem)}</b> 개설 정보로 보여 드려요. 실제 개설 과목·시간은 달라질 수 있어요.
+          {semLabel(st.sem)} 개설 전입니다. <b>{semLabel(fallbackSem)}</b> 기준이며 실제와 다를 수 있습니다.
         </div>
       )}
 
@@ -706,9 +706,8 @@ export default function Planner() {
         <div className="pl-scroll">
           <div className="pl-intro">
             <div className="pl-intro-lead pl-enter">
-              <h1>담기만 하세요.<br /><em>시간표</em>는 알아서<br />짜 드릴게요.</h1>
-              <p>전공·교양·교직을 한 번에 담으면 시간이 겹치지 않는 조합을 모두 찾아,<br />학점 많은 순·공강 많은 순으로 정리해 드려요.</p>
-              <p className="pl-intro-point">우리 과에서는 안 열려도 <b>전공으로 인정되는 다른 학과 개설 과목</b>까지 함께 찾아 드려요.</p>
+              <h1>KNU <em>시간표</em><br />마법사</h1>
+              <p className="pl-intro-point">타학과 개설 전공 인정 과목 포함</p>
               {/* 이런 결과가 나온다는 걸 바로 보여 주는 예시 (넓은 화면만) */}
               <div className="pl-intro-sample" aria-hidden>
                 <Timetable items={SAMPLE_TIMETABLE} />
@@ -739,7 +738,7 @@ export default function Planner() {
                 </div>
                 )}
                 {fallbackSem && st.sem && (
-                  <div className="pl-hint" style={{ marginTop: 6 }}>{semLabel(st.sem)} 개설 정보는 아직 없어서 <b>{semLabel(fallbackSem)}</b> 개설 정보로 보여 드려요. 학교에 강의가 열리면 자동으로 바뀌어요.</div>
+                  <div className="pl-hint" style={{ marginTop: 6 }}>{semLabel(st.sem)} 개설 전입니다. <b>{semLabel(fallbackSem)}</b> 기준으로 표시됩니다.</div>
                 )}
               </div>
               <div>
@@ -776,14 +775,14 @@ export default function Planner() {
                 </div>
               )}
               <button className="pl-btn primary lg" disabled={!snapshot} onClick={() => goStep(2)}>
-                {snapshot ? (st.major ? "과목 담으러 가기 →" : "학과 없이 계속하기 →") : loadError ? "강의 정보를 불러오지 못했어요" : "강의 정보 불러오는 중…"}
+                {snapshot ? (st.major ? "다음" : "학과 없이 시작") : loadError ? "불러오기 실패" : "강의 정보 불러오는 중…"}
               </button>
             </div>
           </div>
         </div>
       ) : !snapshot ? (
         loadError
-          ? <div className="pl-loading">강의 정보를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.</div>
+          ? <div className="pl-loading">강의 정보를 불러오지 못했습니다. 새로고침해 주세요.</div>
           : (
             // 표 모양 뼈대 (빈 화면 대신)
             <div className="pl-skel" role="status" aria-label="강의 정보 불러오는 중">
@@ -835,8 +834,8 @@ export default function Planner() {
                   <b key={`n${cart.length}`} className="pl-bump">{cart.length}과목 담음</b> <span key={`c${credit}`} className="pl-bar-credit pl-bump">{credit} / {target}학점</span>
                   <span className="pl-credit-bar" aria-hidden><span style={{ width: `${Math.min(100, (credit / target) * 100)}%` }} data-full={short === 0} /></span>
                   <div className="pl-hint">{short > 0
-                    ? <>목표까지 {short}학점 남았어요<span className="pl-hide-mobile">. 시간이 겹치면 다 못 넣으니 넉넉히 담아 두세요</span></>
-                    : <>목표 학점만큼 담았어요<span className="pl-hide-mobile">. 겹치지 않게 최대한 넣어 드려요</span></>}</div>
+                    ? <>목표까지 {short}학점</>
+                    : <>목표 학점 달성</>}</div>
                 </button>
               );
             })()}
@@ -915,16 +914,11 @@ export default function Planner() {
           <div className="pl-modal" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true">
             {modal === "refresh" && (
               <>
-                <div className="pl-modal-head"><h3>새로고침할까요?</h3><button className="pl-x" aria-label="닫기" onClick={() => setModal(null)}><Icon name="close" /></button></div>
+                <div className="pl-modal-head"><h3>새로고침하시겠습니까?</h3><button className="pl-x" aria-label="닫기" onClick={() => setModal(null)}><Icon name="close" /></button></div>
                 <div className="pl-modal-body">
-                  <div>새로고침하면 담은 과목과 조건이 <b>모두 지워져요</b>. 학기·학과·학번은 그대로 남아요.</div>
-                  {view ? (
-                    <>
-                      <div className="pl-hint">지금 보고 있는 시간표({view.items.length}과목 | {view.items.reduce((s, i) => s + i.credit, 0)}학점)를 보관함에 저장해 둘까요?</div>
-                      <button className="pl-btn primary lg" onClick={async () => { if (await doSave()) { track("refresh_saved"); reloadNow(); } }}>보관함에 저장하고 새로고침</button>
-                    </>
-                  ) : (
-                    <div className="pl-hint">아직 만든 시간표가 없어서 저장할 건 없어요.</div>
+                  <div>담은 과목과 조건이 초기화됩니다.</div>
+                  {view && (
+                    <button className="pl-btn primary lg" onClick={async () => { if (await doSave()) { track("refresh_saved"); reloadNow(); } }}>보관함에 저장하고 새로고침</button>
                   )}
                   <div style={{ display: "flex", gap: 6 }}>
                     <button className="pl-btn" style={{ flex: 1 }} onClick={() => { track("refresh_discarded"); reloadNow(); }}>저장하지 않고 새로고침</button>
@@ -958,11 +952,11 @@ export default function Planner() {
             )}
             {modal === "invite" && (
               <>
-                <div className="pl-modal-head"><h3>친구 초대를 받았어요</h3><button className="pl-x" aria-label="닫기" onClick={() => setModal(null)}><Icon name="close" /></button></div>
+                <div className="pl-modal-head"><h3>친구 초대</h3><button className="pl-x" aria-label="닫기" onClick={() => setModal(null)}><Icon name="close" /></button></div>
                 <div className="pl-modal-body">
-                  <div>구글 계정으로 로그인하면 바로 친구가 돼요. 서로의 <b>대표 시간표</b>(과목명·시간·교수님)를 볼 수 있어요.</div>
+                  <div>로그인하면 친구로 추가됩니다.</div>
                   <button className="pl-btn primary lg" onClick={() => { track("login_clicked", { from: "invite" }); void signInWithGoogle(); }}>구글로 로그인하고 친구 되기</button>
-                  <button className="pl-link" style={{ alignSelf: "center" }} onClick={() => { writeLocal("knu_pending_invite", ""); setModal(null); }}>괜찮아요</button>
+                  <button className="pl-link" style={{ alignSelf: "center" }} onClick={() => { writeLocal("knu_pending_invite", ""); setModal(null); }}>닫기</button>
                 </div>
               </>
             )}
@@ -970,7 +964,7 @@ export default function Planner() {
               <>
                 <div className="pl-modal-head"><h3>이미지 {results.length}장 저장</h3><button className="pl-x" aria-label="닫기" onClick={() => setModal(null)}><Icon name="close" /></button></div>
                 <div className="pl-modal-body">
-                  <div>결과 {results.length}개를 모두 이미지로 저장해요. 브라우저가 여러 파일 다운로드를 물어보면 허용해 주세요.</div>
+                  <div>시간표 {results.length}개를 저장합니다.</div>
                   <button className="pl-btn primary" onClick={doBulkImages}>모두 저장</button>
                 </div>
               </>
@@ -989,7 +983,7 @@ export default function Planner() {
                   )}
                   <button className="pl-btn primary" onClick={doSave}>저장</button>
                   <div className="pl-muted pl-small">
-                    {loggedIn ? "계정에 저장돼서 다른 기기에서도 볼 수 있어요." : accountsEnabled() ? "이 브라우저에만 저장돼요. 구글로 로그인하면 계정에 저장돼요." : "이 브라우저에만 저장돼요."}
+                    {loggedIn ? "계정에 저장" : "이 기기에만 저장"}
                   </div>
                 </div>
               </>
@@ -1011,7 +1005,7 @@ export default function Planner() {
                       </div>
                     </>
                   ) : plans.length + cloudPlans.length === 0 ? (
-                    <div className="pl-empty">저장한 시간표가 없어요.</div>
+                    <div className="pl-empty">저장된 시간표 없음</div>
                   ) : (
                     <>
                       {loggedIn && cloudPlans.length > 0 && <div className="pl-label">내 계정</div>}
