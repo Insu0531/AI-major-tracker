@@ -978,7 +978,7 @@ export default function Planner() {
                   {loggedIn && (
                     <label className="pl-check">
                       <input type="checkbox" checked={saveFeatured} onChange={(e) => setSaveFeatured(e.target.checked)} />
-                      {st.sem ? semLabel(st.sem) : "이 학기"} 대표 시간표로 정하기 <span className="pl-muted">(친구에게 보여요)</span>
+                      {st.sem ? semLabel(st.sem) : "이 학기"} 대표 시간표로 정하기 <span className="pl-muted">(친구 공개)</span>
                     </label>
                   )}
                   <button className="pl-btn primary" onClick={doSave}>저장</button>

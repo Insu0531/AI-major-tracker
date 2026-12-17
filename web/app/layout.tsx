@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description: "경북대학교 학생을 위한 시간표 자동 생성 서비스, KNU 시간표 마법사",
   openGraph: {
     title: "KNU 시간표 마법사",
-    description: "전공·교양·교직을 담으면 겹치지 않는 시간표를 모두 찾아 드려요.",
+    description: "경북대 시간표 자동 생성. 전공·교양·교직 과목을 담으면 겹치지 않는 조합을 만듭니다.",
     siteName: "KNU 시간표 마법사",
     locale: "ko_KR",
     type: "website",

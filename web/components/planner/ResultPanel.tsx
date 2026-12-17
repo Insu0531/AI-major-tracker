@@ -161,7 +161,7 @@ export default function ResultPanel({
       <div className="pl-empty">{msg}</div>
       <div className="pl-relax">
         {relaxations === null ? (
-          <div className="pl-hint">어떤 조건을 풀면 되는지 찾는 중…</div>
+          <div className="pl-hint">해결 방법 찾는 중…</div>
         ) : relaxations.length > 0 ? (
           <>
             <div className="pl-label">이 조건 끄기</div>
