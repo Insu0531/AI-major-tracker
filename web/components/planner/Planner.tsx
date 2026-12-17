@@ -12,8 +12,6 @@ import {
   setFeatured, signInWithGoogle, signOut, unsetFeatured, useSession, type Profile,
 } from "@/lib/account";
 import FriendsPanel from "@/components/planner/FriendsPanel";
-import ChatPanel from "@/components/planner/ChatPanel";
-import { chatEnabled } from "@/lib/chat";
 import { trackSave } from "@/lib/trackSave";
 import { courseMatches, normQuery, recommendFill, sampleRecs, type Recommendation } from "@/lib/planner/recommend";
 import { findRelaxations, type Relaxation } from "@/lib/planner/relax";
@@ -93,8 +91,6 @@ function loadPersisted(): Persisted {
 const EMPTY_MAP = new Map<string, string>();
 
 /** 브라우저 전용 (localStorage 초기값을 쓰므로 page.tsx에서 ssr:false로 불러온다) */
-const SHEET_TITLE = { calendar: "학사일정", feedback: "피드백/응원", chat: "오픈 채팅" } as const;
-
 export default function Planner() {
   const [st, setSt] = useState<Persisted>(loadPersisted);
   const [index, setIndex] = useState<SnapshotIndex | null>(null);
@@ -116,7 +112,7 @@ export default function Planner() {
   const [me, setMe] = useState<Profile | null>(null);
   const [cloudPlans, setCloudPlans] = useState<SavedPlan[]>([]);
   const [saveFeatured, setSaveFeatured] = useState(true);
-  const [sheet, setSheet] = useState<null | "calendar" | "feedback" | "chat">(null);
+  const [sheet, setSheet] = useState<null | "calendar" | "feedback">(null);
   const [menuOpen, setMenuOpen] = useState(false);
   // 다크 모드: 메뉴에서 켬 (기본은 밝게, 이 브라우저에 기억). 저장 이미지는 항상 밝은 색
   const [theme, setTheme] = useState<"light" | "dark">(() => (readLocal<string>("knu_planner_theme", "light") === "dark" ? "dark" : "light"));
@@ -652,7 +648,6 @@ export default function Planner() {
         </nav>
         <div className="pl-top-right">
           {/* 로그인·친구는 켜졌을 때만 헤더에. 준비 중일 땐 메뉴 안에만 (안 되는 버튼이 늘 보이지 않게) */}
-          {chatEnabled() && <button className="pl-btn ghost" onClick={() => setSheet("chat")}>채팅</button>}
           {accountsEnabled() && (loggedIn
             ? <button className="pl-btn ghost" onClick={() => { setModal("friends"); track("friends_opened"); }}>친구</button>
             : <button className="pl-btn ghost" onClick={() => { track("login_clicked"); void signInWithGoogle(); }}>구글 로그인</button>)}
@@ -683,7 +678,7 @@ export default function Planner() {
                     {loggedIn && (
                       <button onClick={async () => {
                         setMenuOpen(false);
-                        if (!window.confirm("시간표, 친구, 채팅 기록이 모두 삭제되며 복구할 수 없습니다. 탈퇴하시겠습니까?")) return;
+                        if (!window.confirm("시간표와 친구 목록이 모두 삭제되며 복구할 수 없습니다. 탈퇴하시겠습니까?")) return;
                         try { await deleteAccount(); setCloudPlans([]); setMe(null); flash("탈퇴되었습니다"); }
                         catch (e) { flash((e as Error).message); }
                       }}>회원 탈퇴</button>
@@ -1036,13 +1031,9 @@ export default function Planner() {
       )}
       {sheet && (
         <div className="pl-modal-bg" onClick={() => setSheet(null)}>
-          <div className={`pl-modal ${sheet === "calendar" ? "pl-sheet" : sheet === "chat" ? "pl-chat-modal" : "pl-fb-modal"}`} onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label={SHEET_TITLE[sheet]}>
-            <div className="pl-modal-head"><h3>{SHEET_TITLE[sheet]}</h3><button className="pl-x" aria-label="닫기" onClick={() => setSheet(null)}><Icon name="close" /></button></div>
-            <div className="pl-sheet-body">
-              {sheet === "calendar" ? <PlannerCalendar />
-                : sheet === "chat" ? <ChatPanel myId={session?.user.id ?? null} flash={flash} />
-                : <PlannerFeedback majorLabel={majorLabel} entryYear={st.entryYear} />}
-            </div>
+          <div className={`pl-modal ${sheet === "calendar" ? "pl-sheet" : "pl-fb-modal"}`} onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label={sheet === "calendar" ? "학사일정" : "피드백/응원"}>
+            <div className="pl-modal-head"><h3>{sheet === "calendar" ? "학사일정" : "피드백/응원"}</h3><button className="pl-x" aria-label="닫기" onClick={() => setSheet(null)}><Icon name="close" /></button></div>
+            <div className="pl-sheet-body">{sheet === "calendar" ? <PlannerCalendar /> : <PlannerFeedback majorLabel={majorLabel} entryYear={st.entryYear} />}</div>
           </div>
         </div>
       )}
