@@ -670,8 +670,6 @@
 .pl-cond .pl-link { font-size: 13px; }
 
 /* 데이터 없는 학기를 이전 학기 데이터로 보여 줄 때 안내 띠 */
-.pl-sem-note { padding: 8px var(--s5); background: oklch(95.5% 0.04 85); color: oklch(42% 0.08 70); font-size: 13.5px; text-align: center; }
-@media (max-width: 720px) { .pl-sem-note { padding: 8px var(--s4); text-align: left; } }
 
 /* 검색 시: "빈 시간에 들어가는 분반" → "전체 검색 결과" 소제목 */
 .pl-fill-sub { padding: var(--s3) var(--s5) var(--s1); font-size: 13px; font-weight: 700; color: var(--ink-2); }
@@ -924,7 +922,6 @@
 .pl[data-theme="dark"] .pl-trp-mode.block[aria-checked="true"],
 .pl[data-theme="dark"] .pl-chip.pl-prof-chip.exc { background: oklch(32% 0.07 25); color: oklch(80% 0.1 25); }
 .pl[data-theme="dark"] .pl-trp-mode.need[aria-checked="true"] { background: oklch(31% 0.06 255); color: oklch(82% 0.08 255); }
-.pl[data-theme="dark"] .pl-sem-note { background: oklch(30% 0.05 80); color: oklch(88% 0.06 85); }
 .pl[data-theme="dark"] .pl-cal-ev[data-kind] { background: var(--sunken-2); color: var(--ink); }
 .pl[data-theme="dark"] .pl-fb-check { background: oklch(32% 0.06 150); color: oklch(85% 0.1 150); }
 .pl[data-theme="dark"] .pl-trp-cell.block { background: oklch(55% 0.12 25); }
@@ -976,4 +973,16 @@ button.pl-link { min-height: 24px; }
   /* 시간표가 화면 위쪽에 오도록 띠·추천 버튼을 줄임 */
   .pl-mini { width: 64px; height: 42px; }
   .pl-strip-item { font-size: 11.5px; }
+}
+
+/* ── 3단계: 들어가자마자 시간표가 한눈에 (2026-12-17) — 버튼은 ‹ 1/N › 줄 오른쪽, 다른 시간표 띠는 시간표 아래 ── */
+.pl-result-bar .pl-actions { margin-left: auto; }
+.pl-strip-below { padding: 0 var(--s5) var(--s4); }
+@media (max-width: 720px) {
+  .pl-result-bar .pl-actions { margin-left: 0; width: 100%; }
+  .pl-strip-below { padding: 0 var(--s4) var(--s4); }
+}
+/* PC: 시간표가 화면 높이에 맞게 1시간 칸을 줄임(36~56px). 휴대폰은 그대로 스크롤 */
+@media (min-width: 721px) {
+  .pl-tt-fit { --hour: clamp(36px, calc((100dvh - 250px) / var(--fit-hours)), 56px); }
 }

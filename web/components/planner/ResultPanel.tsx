@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { track } from "@/lib/analytics";
 import { DAY_NAMES, formatSlots } from "@/lib/planner/data";
 import type { Recommendation } from "@/lib/planner/recommend";
 import type { Relaxation } from "@/lib/planner/relax";
-import type { TimetableItem } from "@/lib/planner/exportImage";
+import { hourRange, type TimetableItem } from "@/lib/planner/exportImage";
 import type { Course, EngineResponse } from "@/lib/planner/types";
 import Timetable from "./Timetable";
 import MiniTimetable from "./MiniTimetable";
@@ -215,33 +215,45 @@ export default function ResultPanel({
             <span><b>{m.credit}</b>학점</span>
             <span>공강 <b>{offDays.length ? offDays.join(", ") : "없음"}</b></span>
           </div>
-        </div>
-        <div className="pl-actions" data-tour="actions">
-          <button className="pl-btn primary" onClick={onImage}>이미지 저장</button>
-          <button className="pl-btn pl-kakao" onClick={onKakao}>카톡 공유</button>
-          {/* 나머지(보관함·수강신청 코드·전체 이미지)는 더보기 안에 (2026-11-11 단순화) */}
-          <div className="pl-pop pl-more">
-            <button className="pl-btn" aria-expanded={moreOpen} aria-haspopup="menu" onClick={() => setMoreOpen((v) => !v)}>더보기 <Icon name="down" /></button>
-            {moreOpen && (
-              <>
-                <div style={{ position: "fixed", inset: 0, zIndex: 29 }} onClick={() => setMoreOpen(false)} />
-                <div className="pl-pop-panel pl-menu pl-more-panel" role="menu">
-                  <div className="pl-pop-list">
-                    <button role="menuitem" onClick={() => { setMoreOpen(false); onSave(); }}>보관함에 저장</button>
-                    <button role="menuitem" onClick={() => { setMoreOpen(false); onCodes(); }}>수강신청 코드 보기</button>
-                    {onBulk && (
-                      <button role="menuitem" disabled={bulkProgress !== null} onClick={() => { setMoreOpen(false); onBulk(); }}>
-                        {bulkProgress !== null ? `이미지 저장 중 ${bulkProgress}/${results.length}` : `전체 ${results.length}개 이미지 저장`}
-                      </button>
-                    )}
+          <div className="pl-actions" data-tour="actions">
+            <button className="pl-btn primary" onClick={onImage}>이미지 저장</button>
+            <button className="pl-btn pl-kakao" onClick={onKakao}>카톡 공유</button>
+            {/* 나머지(보관함·수강신청 코드·전체 이미지)는 더보기 안에 (2026-11-11 단순화) */}
+            <div className="pl-pop pl-more">
+              <button className="pl-btn" aria-expanded={moreOpen} aria-haspopup="menu" onClick={() => setMoreOpen((v) => !v)}>더보기 <Icon name="down" /></button>
+              {moreOpen && (
+                <>
+                  <div style={{ position: "fixed", inset: 0, zIndex: 29 }} onClick={() => setMoreOpen(false)} />
+                  <div className="pl-pop-panel pl-menu pl-more-panel" role="menu">
+                    <div className="pl-pop-list">
+                      <button role="menuitem" onClick={() => { setMoreOpen(false); onSave(); }}>보관함에 저장</button>
+                      <button role="menuitem" onClick={() => { setMoreOpen(false); onCodes(); }}>수강신청 코드 보기</button>
+                      {onBulk && (
+                        <button role="menuitem" disabled={bulkProgress !== null} onClick={() => { setMoreOpen(false); onBulk(); }}>
+                          {bulkProgress !== null ? `이미지 저장 중 ${bulkProgress}/${results.length}` : `전체 ${results.length}개 이미지 저장`}
+                        </button>
+                      )}
+                    </div>
                   </div>
-                </div>
-              </>
-            )}
+                </>
+              )}
+            </div>
           </div>
         </div>
+        {response?.truncated && (
+          <div className="pl-hint">조합이 많아 일부만 계산했습니다.</div>
+        )}
+      </div>
+      <div className="pl-scroll">
+        <div className="pl-tt-wrap pl-tt-fit" key={selIdx} data-dir={dir > 0 ? "next" : dir < 0 ? "prev" : undefined} style={{ "--fit-hours": hourRange(view.items).reduce((a, b) => b - a) } as CSSProperties}>
+          <Timetable
+            items={view.items}
+            choices={Object.fromEntries(view.items.map((i) => [i.code, { options: i.options, chosen: i.chosen, decided: i.decided }]))}
+            onChoose={onChoose}
+          />
+        </div>
         {results.length > 1 && (
-          <div className="pl-strip" role="group" aria-label="다른 시간표">
+          <div className="pl-strip pl-strip-below" role="group" aria-label="다른 시간표">
             {results.slice(0, 30).map((r, i) => (
               <button key={i} className="pl-strip-item" aria-current={i === selIdx} onClick={() => onSelect(i)} title={names(i).join(" | ")} aria-label={`${i + 1}번 시간표, ${r.metrics.credit}학점${r.metrics.freeDays ? `, 공강 ${r.metrics.freeDays}일` : ""}`}>
                 <MiniTimetable items={itemsFor(i)} />
@@ -251,24 +263,6 @@ export default function ResultPanel({
             {results.length > 30 && <button className="pl-strip-item more" onClick={() => { setListOpen(true); setTimeout(() => document.querySelector(".pl-list")?.scrollIntoView({ behavior: "smooth", block: "start" }), 30); }}>+{results.length - 30}개</button>}
           </div>
         )}
-        <div className="pl-jumps">
-          <button className="pl-rec-jump" onClick={() => { toggleFill(true); setTimeout(() => document.getElementById("pl-fill")?.scrollIntoView({ behavior: "smooth", block: "start" }), 30); }}>
-            <i className="pl-rec-label">빈 시간 채우기</i>
-            <em>{hasMajor ? <>전공 <b>{recs.major.length}</b> | </> : null}교양 <b>{recs.gyoyang.length}</b>개<small className="pl-hide-mobile"> | 과목 검색</small></em>
-          </button>
-        </div>
-        {response?.truncated && (
-          <div className="pl-hint">조합이 많아 일부만 계산했습니다.</div>
-        )}
-      </div>
-      <div className="pl-scroll">
-        <div className="pl-tt-wrap" key={selIdx} data-dir={dir > 0 ? "next" : dir < 0 ? "prev" : undefined}>
-          <Timetable
-            items={view.items}
-            choices={Object.fromEntries(view.items.map((i) => [i.code, { options: i.options, chosen: i.chosen, decided: i.decided }]))}
-            onChoose={onChoose}
-          />
-        </div>
         <div className="pl-recs pl-fill" id="pl-fill" data-tour="recs">
           <button className="pl-list-title pl-recs-title pl-fill-toggle" aria-expanded={fillOpen} onClick={() => toggleFill(!fillOpen)}>
             <span>빈 시간 채우기 <span className="pl-muted" style={{ fontWeight: 500 }}>| {hasMajor ? `전공 ${recs.major.length} | ` : ""}교양 {recs.gyoyang.length} | 과목 검색</span></span>
