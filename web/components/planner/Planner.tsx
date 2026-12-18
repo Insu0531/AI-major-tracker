@@ -17,7 +17,7 @@ import { courseMatches, normQuery, recommendFill, sampleRecs, type Recommendatio
 import { findRelaxations, type Relaxation } from "@/lib/planner/relax";
 import QuickAdd from "@/components/planner/QuickAdd";
 import { analyticsEnabled, initAnalytics, isOptedOut, setOptOut, track } from "@/lib/analytics";
-import { dataSemFor, pickDefaultSem, recommendedSem, semLabel, sortSems, TERM_LABEL, TERMS } from "@/lib/planner/semester";
+import { recommendedSem, semLabel, sortSems, TERM_LABEL, TERMS } from "@/lib/planner/semester";
 import { shareTimetableImage, shareToKakao } from "@/lib/kakaoShare";
 import GuideTour from "@/components/GuideTour";
 import PlannerCalendar from "@/components/planner/PlannerCalendar";
@@ -211,17 +211,17 @@ export default function Planner() {
     loadIndex().then((idx) => {
       if (!idx) { setLoadError(true); return; }
       setIndex(idx);
-      // 날짜에 맞는 학기를 기본 선택. 직접 고른 학기는 같은 수강신청 시기 동안만 유지
+      // 날짜에 맞는 학기를 기본 선택(데이터가 아직 없어도 그 학기). 직접 고른 학기는 같은 수강신청 시기 동안만 유지
       const rec = recommendedSem();
-      setSt((s) => (s.sem && s.semChosenFor === rec ? s : { ...s, sem: pickDefaultSem(Object.keys(idx.semesters)), semChosenFor: null }));
+      setSt((s) => (s.sem && s.semChosenFor === rec ? s : { ...s, sem: rec, semChosenFor: null }));
     });
   }, []);
 
   useEffect(() => { writeLocal(STATE_KEY, pickProfile(st)); }, [st]);
 
-  // 아직 데이터가 없는 학기(예: 2027년 1학기)는 같은 학기의 가장 최근 데이터(2026년 1학기)로 대신 조회 (2026-11-11 사용자 요청)
-  const dataSem = index && st.sem ? dataSemFor(st.sem, Object.keys(index.semesters)) : null;
-  const fallbackSem = dataSem && dataSem !== st.sem ? dataSem : null;
+  // 아직 데이터가 없는 학기는 다른 학기로 대신 보여 주지 않고 "시간표 정보 없음"으로 안내 (2026-12-17 사용자 요청, 수집은 하루 1회)
+  const dataSem = index && st.sem && index.semesters[st.sem] ? st.sem : null;
+  const noData = !!(index && st.sem && !dataSem);
   useEffect(() => {
     if (!dataSem) return;
     loadSnapshot(dataSem).then((s) => (s ? setLoaded(s) : setLoadError(true)));
@@ -695,11 +695,6 @@ export default function Planner() {
           </div>
         </div>
       </header>
-      {step > 1 && fallbackSem && st.sem && (
-        <div className="pl-sem-note" role="status">
-          {semLabel(st.sem)} 개설 전입니다. <b>{semLabel(fallbackSem)}</b> 기준이며 실제와 다를 수 있습니다.
-        </div>
-      )}
 
       <main className="pl-main">
       {step === 1 ? (
@@ -737,8 +732,8 @@ export default function Planner() {
                   </select>
                 </div>
                 )}
-                {fallbackSem && st.sem && (
-                  <div className="pl-hint" style={{ marginTop: 6 }}>{semLabel(st.sem)} 개설 전입니다. <b>{semLabel(fallbackSem)}</b> 기준으로 표시됩니다.</div>
+                {noData && st.sem && (
+                  <div className="pl-hint" role="status" style={{ marginTop: 6 }}>{semLabel(st.sem)} 시간표 정보가 아직 없습니다. 학교에 올라오면 다음 날 반영됩니다.</div>
                 )}
               </div>
               <div>
@@ -775,14 +770,14 @@ export default function Planner() {
                 </div>
               )}
               <button className="pl-btn primary lg" disabled={!snapshot} onClick={() => goStep(2)}>
-                {snapshot ? (st.major ? "다음" : "학과 없이 시작") : loadError ? "불러오기 실패" : "강의 정보 불러오는 중…"}
+                {snapshot ? (st.major ? "다음" : "학과 없이 시작") : noData ? "시간표 정보 없음" : loadError ? "불러오기 실패" : "강의 정보 불러오는 중…"}
               </button>
             </div>
           </div>
         </div>
       ) : !snapshot ? (
-        loadError
-          ? <div className="pl-loading">강의 정보를 불러오지 못했습니다. 새로고침해 주세요.</div>
+        loadError || noData
+          ? <div className="pl-loading">{noData && st.sem ? `${semLabel(st.sem)} 시간표 정보가 아직 없습니다.` : "강의 정보를 불러오지 못했습니다. 새로고침해 주세요."}</div>
           : (
             // 표 모양 뼈대 (빈 화면 대신)
             <div className="pl-skel" role="status" aria-label="강의 정보 불러오는 중">
@@ -978,7 +973,7 @@ export default function Planner() {
                   {loggedIn && (
                     <label className="pl-check">
                       <input type="checkbox" checked={saveFeatured} onChange={(e) => setSaveFeatured(e.target.checked)} />
-                      {st.sem ? semLabel(st.sem) : "이 학기"} 대표 시간표로 정하기 <span className="pl-muted">(친구에게 보여요)</span>
+                      {st.sem ? semLabel(st.sem) : "이 학기"} 대표 시간표로 정하기 <span className="pl-muted">(친구 공개)</span>
                     </label>
                   )}
                   <button className="pl-btn primary" onClick={doSave}>저장</button>

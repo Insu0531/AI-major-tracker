@@ -132,7 +132,7 @@ export function ConditionsPanel({
           </button>
           <button className={`pl-time-btn need${required.length ? " on" : ""}`} onClick={() => setTimeMode("need")}>
             <span>꼭 넣을 시간</span>
-            <small>{required.length ? describeSlots(required, 2) : "이 시간대엔 수업이 있게"}</small>
+            <small>{required.length ? describeSlots(required, 2) : "시간대마다 수업 1개 이상"}</small>
           </button>
         </div>
         {(blocked.length > 0 || required.length > 0) && (

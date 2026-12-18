@@ -153,7 +153,7 @@ export async function renderTimetablePng(items: TimetableItem[]): Promise<Blob> 
   }
 
   const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, "image/png"));
-  if (!blob) throw new Error("이미지를 만들지 못했어요");
+  if (!blob) throw new Error("이미지 생성에 실패했습니다");
   return blob;
 }
 
