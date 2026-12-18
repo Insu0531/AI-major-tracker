@@ -8,8 +8,8 @@ import Icon from "./Icon";
 
 /**
  * 시간대 고르기 창: 빈 주간 격자(월~토, 8~22시, 1시간 칸)를 클릭·드래그로 칠한다. 칠하면 바로 조건에 반영(적용 버튼 없음).
- *  - "빼고 싶은 시간"(block): 칠한 칸에 걸리는 분반은 시간표에 넣지 않음
- *  - "꼭 넣을 시간"(need): 이어 칠한 시간대마다 그 안에 수업이 하나라도 있는 시간표만
+ *  - "수업 뺄 시간"(block): 칠한 칸에 걸리는 분반은 시간표에 넣지 않음
+ *  - "수업 넣을 시간"(need): 이어 칠한 시간대마다 그 안에 수업이 하나라도 있는 시간표만
  * 마우스·터치 모두 pointer 이벤트로 처리 (터치는 elementFromPoint로 지나간 칸을 찾음)
  */
 export type TimeMode = "block" | "need";
@@ -143,10 +143,10 @@ export default function TimeRangePicker({
         <div className="pl-modal-body">
           <div className="pl-trp-modes" role="radiogroup" aria-label="칠할 종류">
             <button role="radio" aria-checked={mode === "block"} className="pl-trp-mode block" onClick={() => setMode("block")}>
-              <span className="pl-trp-swatch" /> 빼고 싶은 시간 <b>{count("block") ? hours(count("block")) : ""}</b>
+              <span className="pl-trp-swatch" /> 수업 뺄 시간 <b>{count("block") ? hours(count("block")) : ""}</b>
             </button>
             <button role="radio" aria-checked={mode === "need"} className="pl-trp-mode need" onClick={() => setMode("need")}>
-              <span className="pl-trp-swatch" /> 꼭 넣을 시간 <b>{count("need") ? hours(count("need")) : ""}</b>
+              <span className="pl-trp-swatch" /> 수업 넣을 시간 <b>{count("need") ? hours(count("need")) : ""}</b>
             </button>
           </div>
           {mode === "block" && (

@@ -8,7 +8,7 @@ export const TOUR_2: TourStep[] = [
   { selector: '[data-tour="next"]', title: "시간표 보기", body: "담은 과목으로 시간표 생성" },
 ];
 export const TOUR_3: TourStep[] = [
-  { selector: '[data-tour="must"]', title: "꼭 넣을 과목", body: "반드시 넣을 과목" },
+  { selector: '[data-tour="must"]', title: "항상 넣을 과목", body: "선택한 과목은 모든 시간표에 포함. 서로 겹치면 하나씩 넣은 시간표로 표시" },
   { selector: '[data-tour="sort"]', title: "정렬과 조건", body: "정렬, 시간대·학점·교수님 조건" },
   { selector: '[data-tour="actions"]', title: "저장과 공유", body: "이미지 저장, 카톡 공유, 수강신청 코드" },
   { selector: '[data-tour="recs"]', title: "빈 시간 채우기", body: "빈 시간에 들어가는 과목" },

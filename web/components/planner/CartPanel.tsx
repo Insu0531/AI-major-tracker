@@ -10,7 +10,7 @@ export function cartCredit(items: CartItem[], courseByCode: Map<string, Course>)
   return items.reduce((s, i) => s + (courseByCode.get(i.code)?.credit ?? 0), 0);
 }
 
-/** 담은 과목 목록 (빼기만. "꼭 넣기"는 3단계 조건에서) */
+/** 담은 과목 목록 (빼기만. "항상 넣기"는 3단계 조건에서) */
 export function CartList({
   cart,
   courseByCode,
@@ -41,7 +41,7 @@ export function CartList({
       {cart.map((i) => {
         const course = courseByCode.get(i.code);
         if (!course) return null;
-        const notes = [i.mode === "must" ? "꼭 넣기" : "", i.pinned ? "분반 고정" : "", i.excluded.length ? `${i.excluded.length}개 분반 제외` : ""].filter(Boolean);
+        const notes = [i.mode === "must" ? "항상 넣기" : "", i.pinned ? "분반 고정" : "", i.excluded.length ? `${i.excluded.length}개 분반 제외` : ""].filter(Boolean);
         return (
           <div key={i.code} className="pl-cart-item">
             <span className="pl-swatch" style={{ background: colorOf(i.code) }} />
@@ -58,7 +58,7 @@ export function CartList({
   );
 }
 
-/** 3단계 조건과 정렬 — 순서: 꼭 넣을 과목 → 정렬 → 시간대 → 학점 → 공강·하루 일정 → 교수님 */
+/** 3단계 조건과 정렬 — 순서: 항상 넣을 과목 → 정렬 → 시간대 → 학점 → 공강·하루 일정 → 교수님 */
 export function ConditionsPanel({
   cart,
   courseByCode,
@@ -95,8 +95,8 @@ export function ConditionsPanel({
   return (
     <>
       <div className="pl-cond-block" data-tour="must">
-        <div className="pl-label">꼭 넣을 과목</div>
-        
+        <div className="pl-label">항상 넣을 과목</div>
+        <div className="pl-hint" style={{ marginBottom: 6 }}>선택한 과목은 모든 시간표에 포함</div>
         <div className="pl-chips">
           {cart.map((i) => {
             const course = courseByCode.get(i.code);
@@ -127,11 +127,11 @@ export function ConditionsPanel({
         <div className="pl-label">시간대와 공강</div>
         <div className="pl-time-btns">
           <button className={`pl-time-btn block${blocked.length ? " on" : ""}`} onClick={() => setTimeMode("block")}>
-            <span>빼고 싶은 시간</span>
+            <span>수업 뺄 시간</span>
             <small>{blocked.length ? describeSlots(blocked, 2) : "공강 요일·점심·시간 빼기"}</small>
           </button>
           <button className={`pl-time-btn need${required.length ? " on" : ""}`} onClick={() => setTimeMode("need")}>
-            <span>꼭 넣을 시간</span>
+            <span>수업 넣을 시간</span>
             <small>{required.length ? describeSlots(required, 2) : "시간대마다 수업 1개 이상"}</small>
           </button>
         </div>

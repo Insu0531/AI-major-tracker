@@ -73,6 +73,7 @@ export default function ResultPanel({
   hasMajor,
   recommendSearch,
   relaxations,
+  missingMust,
   onRelax,
   majorMore,
   quickAdd,
@@ -104,6 +105,8 @@ export default function ResultPanel({
   recommendSearch: (q: string) => Recommendation[];
   /** 결과 0개일 때 하나만 풀면 시간표가 생기는 조건 (null = 계산 중) */
   relaxations: Relaxation[] | null;
+  /** '항상 넣을 과목'을 모두 넣을 수 없어 대신 보여 주는 결과면, 이 시간표에서 빠진 그 과목들 (아니면 null) */
+  missingMust: string[] | null;
   onRelax: (r: Relaxation) => void;
   majorMore: Course[];
   quickAdd: (q: string, list?: Course[]) => React.ReactNode;
@@ -240,6 +243,12 @@ export default function ResultPanel({
             </div>
           </div>
         </div>
+        {missingMust && (
+          <div className="pl-fallback" role="status">
+            <b>항상 넣을 과목끼리 시간이 겹쳐 모두 넣을 수 없습니다.</b> 겹치는 과목 중 하나씩 넣은 시간표 {results.length.toLocaleString()}개
+            <div>이 시간표에서 빠진 과목: {missingMust.length ? <b>{missingMust.join(", ")}</b> : "없음"}</div>
+          </div>
+        )}
         {response?.truncated && (
           <div className="pl-hint">조합이 많아 일부만 계산했습니다.</div>
         )}

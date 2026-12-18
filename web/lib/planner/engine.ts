@@ -7,7 +7,7 @@
  * - 결과는 정렬 기준 상위 LIMIT개만 힙으로 유지 (전체 조합을 메모리에 쌓지 않음)
  * - "더 넣을 수 있는데 뺀" 조합은 제외 (후보 과목 중 충돌 없이 추가 가능한 게 남아 있으면 버림)
  */
-import type { ComboMetrics, Conditions, EngineGroup, EngineOption, EngineResult, Slot, SortKey } from "./types";
+import type { ComboMetrics, Conditions, EngineGroup, EngineOption, EngineResponse, EngineResult, Slot, SortKey } from "./types";
 
 const BASE_MIN = 7 * 60;
 const UNIT = 30;
@@ -32,7 +32,7 @@ const LUNCH: [number, number] = [12 * 60, 13 * 60];
 
 function optionPassesConditions(opt: EngineOption, c: Conditions, blocked: number[]): EngineOption | null {
   const m = slotsToMask(opt.slots);
-  for (let d = 0; d < 7; d++) if (m[d] & blocked[d]) return null; // 빼고 싶은 시간
+  for (let d = 0; d < 7; d++) if (m[d] & blocked[d]) return null; // 수업 뺄 시간
   for (const [day, start, end] of opt.slots) {
     if (c.daysOff.includes(day)) return null;
     if (c.startAfter && start < c.startAfter) return null;
@@ -183,7 +183,7 @@ export function runEngine(groups: EngineGroup[], cond: Conditions, nodeLimit = N
   const emptyMust: string[] = [];
 
   const blocked = slotsToMask(cond.blockedSlots ?? []);
-  // 꼭 넣을 시간: 같은 요일에서 이어 칠한 칸 묶음(시간대)마다 수업이 하나라도 걸치면 통과 (2026-11-11: 칸을 다 채워야 하던 건 너무 엄격)
+  // 수업 넣을 시간: 같은 요일에서 이어 칠한 칸 묶음(시간대)마다 수업이 하나라도 걸치면 통과 (2026-11-11: 칸을 다 채워야 하던 건 너무 엄격)
   const requiredRuns: { day: number; mask: number }[] = [];
   {
     const req = slotsToMask(cond.requiredSlots ?? []);
@@ -284,4 +284,19 @@ export function runEngine(groups: EngineGroup[], cond: Conditions, nodeLimit = N
 
   const results = heap.items.sort((a, b) => compareMetrics(a.metrics, b.metrics, cond.sort));
   return { results, total, truncated, ms: Date.now() - t0, emptyMust };
+}
+
+/**
+ * '항상 넣을 과목'끼리 겹쳐 결과가 0개면, 그 과목들을 후보로 바꿔 다시 계산한다 (2026-12-18 사용자 요청).
+ * 엔진은 더 넣을 수 있는 과목이 남은 조합을 버리므로, 겹치는 과목 중 하나씩만 들어간 경우가 전부 나온다.
+ * 항상 넣을 과목이 많이 들어간 시간표가 앞에, 같으면 원래 정렬 순.
+ */
+export function runEngineWithFallback(groups: EngineGroup[], cond: Conditions, nodeLimit?: number): Omit<EngineResponse, "id"> {
+  const res = runEngine(groups, cond, nodeLimit);
+  if (res.results.length || res.emptyMust.length || !groups.some((g) => g.must)) return res;
+  const alt = runEngine(groups.map((g) => ({ ...g, must: false })), cond, nodeLimit);
+  if (!alt.results.length) return res;
+  const mustCount = (picks: number[]) => picks.reduce((n, p, i) => n + (p >= 0 && groups[i].must ? 1 : 0), 0);
+  const results = alt.results.map((r, i) => ({ r, i, m: mustCount(r.picks) })).sort((a, b) => b.m - a.m || a.i - b.i).map((x) => x.r);
+  return { ...alt, results, ms: res.ms + alt.ms, mustFallback: true };
 }

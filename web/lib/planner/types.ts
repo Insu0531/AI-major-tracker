@@ -108,9 +108,9 @@ export type Conditions = {
   maxPerDay: number;
   /** 원격강좌 분반 빼기 */
   noRemote: boolean;
-  /** 빼고 싶은 시간: 이 칸(30분 단위 [요일, 시작분, 끝분])에 걸리는 분반은 쓰지 않음 */
+  /** 수업 뺄 시간: 이 칸(30분 단위 [요일, 시작분, 끝분])에 걸리는 분반은 쓰지 않음 */
   blockedSlots: Slot[];
-  /** 꼭 넣을 시간: 이어 칠한 시간대마다 수업이 하나라도 걸쳐 있는 시간표만 */
+  /** 수업 넣을 시간: 이어 칠한 시간대마다 수업이 하나라도 걸쳐 있는 시간표만 */
   requiredSlots: Slot[];
   sort: SortKey;
 };
@@ -178,6 +178,8 @@ export type EngineResponse = {
   total: number;
   truncated: boolean;
   ms: number;
-  /** 필터 후 분반이 하나도 남지 않은 필수 과목 */
+  /** 필터 후 분반이 하나도 남지 않은 '항상 넣을 과목' */
   emptyMust: string[];
+  /** '항상 넣을 과목'을 모두 넣는 시간표가 없어서, 그 과목들을 후보로 바꿔 최대한 넣은 시간표를 돌려준 경우 */
+  mustFallback?: boolean;
 };

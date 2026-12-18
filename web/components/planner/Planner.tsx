@@ -373,6 +373,8 @@ export default function Planner() {
     return () => window.removeEventListener("keydown", onKey);
   }, [st.step, results.length]);
 
+  /** '항상 넣을 과목'이 겹쳐 대신 보여 주는 결과일 때, 지금 시간표에서 빠진 그 과목들 */
+  const missingMust = useMemo(() => (shown?.mustFallback ? resGroups.filter((g, gi) => g.must && (results[selIdx]?.picks[gi] ?? -1) < 0).map((g) => g.name) : null), [shown, resGroups, results, selIdx]);
   const names = useCallback((i: number) => resGroups.filter((_, gi) => (results[i]?.picks[gi] ?? -1) >= 0).map((g) => g.name), [resGroups, results]);
   const busySlots: Slot[] = useMemo(() => view?.items.flatMap((i) => i.slots) ?? [], [view]);
 
@@ -436,7 +438,7 @@ export default function Planner() {
 
   /**
    * 추천 과목 담기 — 2단계 "담기"와 같은 뜻(후보로 담음, 2026-11-11 단순화).
-   * 추천 분반은 지금 시간표 빈 시간에 들어가므로, 엔진이 이 과목이 들어간 시간표를 만들어 줌. 반드시 넣으려면 '꼭 넣을 과목'에서.
+   * 추천 분반은 지금 시간표 빈 시간에 들어가므로, 엔진이 이 과목이 들어간 시간표를 만들어 줌. 반드시 넣으려면 '항상 넣을 과목'에서.
    */
   const addRec = (r: Recommendation) => {
     setSt((s) => ({
@@ -882,6 +884,7 @@ export default function Planner() {
               hasMajor={!!st.major || st.extras.length > 0}
               recommendSearch={recommendSearch}
               relaxations={relaxations}
+              missingMust={missingMust}
               onRelax={applyRelax}
               majorMore={majorMore}
               quickAdd={(q, list) => (
