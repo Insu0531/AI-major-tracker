@@ -76,7 +76,7 @@ export type CartItem = {
   excluded: string[];
 };
 
-export type SortKey = "credit" | "recommended" | "freeDays" | "gaps";
+export type SortKey = "credit" | "recommended" | "freeDays" | "gaps" | "major";
 
 /** 3단계 정렬 칩 (이 순서대로 보임). 기본은 학점 높은 순 (2026-11-11 사용자 요청, 늦게 시작·일찍 끝남은 뺌) */
 export const SORT_LABEL: Record<SortKey, string> = {
@@ -84,9 +84,10 @@ export const SORT_LABEL: Record<SortKey, string> = {
   recommended: "추천순",
   freeDays: "공강 많은 순",
   gaps: "빈 시간 적은 순",
+  major: "본전공 우선",
 };
 /** 3단계에 보이는 정렬 칩 (2026-11-11 단순화: 둘만). 엔진은 나머지 기준도 계속 지원 */
-export const SORT_OPTIONS: SortKey[] = ["credit", "freeDays"];
+export const SORT_OPTIONS: SortKey[] = ["credit", "freeDays", "major"];
 
 export type Conditions = {
   minCredit: number;   // 0 = 제한 없음
@@ -148,11 +149,15 @@ export type EngineGroup = {
   name: string;
   credit: number;
   must: boolean;
+  /** 본전공(내 학과 이수체계) 과목인지 — "본전공 우선" 정렬용 */
+  major?: boolean;
   options: EngineOption[];
 };
 
 export type ComboMetrics = {
   credit: number;
+  /** 본전공 과목 학점 합 */
+  majorCredit: number;
   freeDays: number;     // 월~금 중 수업 없는 날
   avgStart: number;     // 분
   avgEnd: number;       // 분

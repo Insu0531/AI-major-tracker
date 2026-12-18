@@ -100,7 +100,7 @@ export function buildEngineGroups(cart: CartItem[], courseByCode: Map<string, Co
       o.sections.push({ id: s.id, profs: s.profs, room: s.room, applied: s.applied, capacity: s.capacity, remote: s.tags.includes("원격") });
     }
     // 분반을 고정한 과목은 시간표에 반드시 들어간다 (기존 사이트와 같은 규칙)
-    groups.push({ code: course.code, name: course.name, credit: course.credit, must: item.mode === "must" || !!item.pinned, options: [...byKey.values()] });
+    groups.push({ code: course.code, name: course.name, credit: course.credit, must: item.mode === "must" || !!item.pinned, major: course.category === "major", options: [...byKey.values()] });
   }
   return groups;
 }
