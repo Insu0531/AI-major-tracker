@@ -79,13 +79,15 @@ export function dayRulesOk(lists: Slot[][], c: Conditions, full: boolean): boole
   return true;
 }
 
-export function computeMetrics(chosen: { credit: number; opt: EngineOption }[]): ComboMetrics {
+export function computeMetrics(chosen: { credit: number; opt: EngineOption; major?: boolean }[]): ComboMetrics {
   const byDay = new Map<number, [number, number][]>();
   let credit = 0;
+  let majorCredit = 0;
   let ratioSum = 0;
   let ratioN = 0;
-  for (const { credit: cr, opt } of chosen) {
+  for (const { credit: cr, opt, major } of chosen) {
     credit += cr;
+    if (major) majorCredit += cr;
     for (const [d, s, e] of opt.slots) {
       if (!byDay.has(d)) byDay.set(d, []);
       byDay.get(d)!.push([s, e]);
@@ -109,6 +111,7 @@ export function computeMetrics(chosen: { credit: number; opt: EngineOption }[]):
   const n = byDay.size || 1;
   return {
     credit,
+    majorCredit,
     freeDays: 5 - weekdaysUsed,
     avgStart: byDay.size ? startSum / n : 0,
     avgEnd: byDay.size ? endSum / n : 0,
@@ -124,6 +127,7 @@ export function compareMetrics(a: ComboMetrics, b: ComboMetrics, sort: SortKey):
   switch (sort) {
     case "freeDays": return by(b.freeDays - a.freeDays, a.gapMinutes - b.gapMinutes, b.credit - a.credit);
     case "gaps": return by(a.gapMinutes - b.gapMinutes, b.freeDays - a.freeDays);
+    case "major": return by(b.majorCredit - a.majorCredit, b.credit - a.credit, b.freeDays - a.freeDays, a.gapMinutes - b.gapMinutes);
     case "credit": return by(b.credit - a.credit, b.freeDays - a.freeDays, a.gapMinutes - b.gapMinutes);
     case "recommended":
     default: return by(recommendScore(b) - recommendScore(a));
@@ -244,12 +248,12 @@ export function runEngine(groups: EngineGroup[], cond: Conditions, nodeLimit = N
     }
     total++;
     const picks = new Array(groups.length).fill(-1);
-    const list: { credit: number; opt: EngineOption }[] = [];
+    const list: { credit: number; opt: EngineOption; major?: boolean }[] = [];
     for (let i = 0; i < n; i++) {
       const c = chosen[i];
       if (!c) continue;
       picks[order[i].origIdx] = c.idx;
-      list.push({ credit: order[i].g.credit, opt: c.opt });
+      list.push({ credit: order[i].g.credit, opt: c.opt, major: order[i].g.major });
     }
     heap.push({ picks, metrics: computeMetrics(list) });
   };

@@ -840,7 +840,7 @@
 
 /* 4. 조건 칸: 정렬은 두 칸 탭 버튼, 하루 일정은 스위치 */
 .pl-seg { display: inline-flex; padding: 3px; border-radius: 10px; background: var(--sunken); gap: 2px; }
-.pl-seg button { border: none; background: none; height: 30px; padding: 0 14px; border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--ink-2); transition: background-color 0.15s, color 0.15s; }
+.pl-seg button { border: none; background: none; height: 30px; padding: 0 12px; white-space: nowrap; border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--ink-2); transition: background-color 0.15s, color 0.15s; }
 .pl-seg button[aria-checked="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px oklch(30% 0.02 60 / 0.12); }
 .pl-switches { display: flex; flex-direction: column; gap: 2px; }
 .pl-switch { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); width: 100%; border: none; background: none; padding: 7px 0; font-size: 13.5px; color: var(--ink); text-align: left; }
