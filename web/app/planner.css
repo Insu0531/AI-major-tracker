@@ -986,3 +986,8 @@ button.pl-link { min-height: 24px; }
 @media (min-width: 721px) {
   .pl-tt-fit { --hour: clamp(36px, calc((100dvh - 250px) / var(--fit-hours)), 56px); }
 }
+
+/* '항상 넣을 과목'이 겹쳐 대신 보여 주는 결과 안내 (2026-12-18) */
+.pl-fallback { padding: var(--s3) var(--s4); border-radius: 10px; background: var(--accent-weak); color: var(--ink); font-size: 14px; line-height: 1.5; }
+.pl-fallback div { margin-top: 2px; color: var(--ink-2); }
+.pl-fallback div b { color: var(--ink); }
