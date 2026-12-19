@@ -704,7 +704,6 @@ export default function Planner() {
           <div className="pl-intro">
             <div className="pl-intro-lead pl-enter">
               <h1>KNU <em>시간표</em><br />마법사</h1>
-              <p className="pl-intro-point">타학과 개설 전공 인정 과목 포함</p>
               {/* 이런 결과가 나온다는 걸 바로 보여 주는 예시 (넓은 화면만) */}
               <div className="pl-intro-sample" aria-hidden>
                 <Timetable items={SAMPLE_TIMETABLE} />
