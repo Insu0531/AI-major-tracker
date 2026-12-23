@@ -36,7 +36,8 @@ import Icon from "./Icon";
 
 const STATE_KEY = "knu_planner_state_v1";
 const TOUR_KEY = "knu_planner_tour_v1";
-const ENTRY_YEAR_LAST = 2026; // 이수체계 데이터가 있는 마지막 학번
+/** 고를 수 있는 마지막 학번 = 기본 학기의 연도 (12월이면 다음 해 신입생까지). 그 학번 이수체계가 아직 없으면 가까운 학번으로 대체(loadCurriculum) */
+const ENTRY_YEAR_LAST = Math.max(2026, Number(recommendedSem().slice(0, 4)));
 const fmtDate = (iso: string) => new Date(iso).toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "numeric", minute: "2-digit" });
 const defaultCampuses = (label: string) => (isSangjuLabel(label) ? ["상주"] : ["산격동", "동인동"]);
 

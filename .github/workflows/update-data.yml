@@ -1,6 +1,9 @@
 # 강의 데이터 자동 갱신
-# - 매일 새벽 1회: 다가오는 정규학기 개설강좌 스냅샷 (scripts/collect-sections.mjs, 10~3월 → 다음 1학기, 4~9월 → 2학기. 11월이면 2027-1)
+# - 매일 새벽 1회: 개설강좌 스냅샷 (scripts/collect-sections.mjs). 학기는 자동으로 정함:
+#   진행 중·곧 끝난 학기 + 8개월 안에 시작할 학기(계절학기 포함) + 학교가 강의계획서 조회에 공개 중인 학기.
+#   연도가 바뀌어도 손댈 것 없음. 아직 안 열린 학기(0건)는 건너뜀.
 # - 6개월마다(1월·7월 15일, 수강신청 전): 학부·대학원 전 학과 이수체계 (scripts/collect-curricula.mjs --from-list)
+# - 매달 1일: 기존 학과(courses.ts)에 새 학번 이수체계가 나왔으면 그 파일만 추가 (--base)
 # 바뀐 파일이 있을 때만 main에 커밋 → Vercel이 자동으로 다시 배포한다.
 # Actions 탭에서 "Run workflow"로 언제든 수동 실행할 수 있고, 학기를 직접 지정할 수도 있다.
 name: 강의 데이터 갱신
@@ -8,11 +11,12 @@ name: 강의 데이터 갱신
 on:
   schedule:
     - cron: "17 18 * * *"   # 매일 03:17 (한국 시간)
-    - cron: "47 18 14 1,7 *" # 1월·7월 15일 03:47 (한국 시간) — 이수체계
+    - cron: "47 18 14 1,7 *" # 1월·7월 15일 03:47 (한국 시간) — 이수체계 전체
+    - cron: "27 19 1 * *"    # 매달 1일 04:27 (한국 시간) — 기존 학과의 새 학번 이수체계만 (없는 파일만, 가벼움)
   workflow_dispatch:
     inputs:
       semesters:
-        description: "수집할 학기 (예: 2026-2 2026-w). 비우면 다가오는 정규학기(지금은 2027-1)"
+        description: "수집할 학기 (예: 2026-2 2026-w). 비우면 날짜·학교 공개 목록으로 자동"
         required: false
         default: ""
       curricula:
@@ -47,11 +51,17 @@ jobs:
           node scripts/collect-sections.mjs $SEMS
 
       - name: 이수체계 수집 (6개월마다 또는 수동 선택 시)
-        if: github.event.schedule == '47 18 14 1,7 *' || github.event.inputs.curricula == 'true'
+        if: ${{ !cancelled() && (github.event.schedule == '47 18 14 1,7 *' || github.event.inputs.curricula == 'true') }}
         # 코드표(scripts/data/knu-depts.txt, 학부·대학원 전체) + 스냅샷에 새로 나온 학과
         run: node scripts/collect-curricula.mjs --from-list && node scripts/collect-curricula.mjs
 
+      - name: 기존 학과 새 학번 이수체계 (매달 1일 또는 이수체계 수집 시)
+        if: ${{ !cancelled() && (github.event.schedule == '27 19 1 * *' || github.event.schedule == '47 18 14 1,7 *' || github.event.inputs.curricula == 'true') }}
+        run: node scripts/collect-curricula.mjs --base
+
       - name: 바뀐 데이터 커밋
+        # 한 학기 수집이 실패해도(학교 서버 일시 장애 등) 다른 학기에서 받은 건 커밋한다. 작업 자체는 실패로 표시됨
+        if: ${{ !cancelled() }}
         run: |
           git add web/public/data web/public/courses
           if git diff --cached --quiet; then

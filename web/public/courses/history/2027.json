@@ -1,0 +1,218 @@
+[
+  {
+    "grade": "1",
+    "code": "HIST0291",
+    "name": "동양사학입문",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "1",
+    "code": "HIST0299",
+    "name": "사료로 보는 서양사",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "1",
+    "code": "HIST0293",
+    "name": "서양의 역사와 문화2",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "1",
+    "code": "HIST0300",
+    "name": "한국역사입문",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "2",
+    "code": "HIST0222",
+    "name": "고려시대사",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "2",
+    "code": "HIST0294",
+    "name": "그리스·로마 문명과 중세 유럽",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "2",
+    "code": "HIST0290",
+    "name": "사료로 보는 동아시아사",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "2",
+    "code": "HIST0302",
+    "name": "사료로 보는 한국사1",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "2",
+    "code": "HIST0287",
+    "name": "삼국유사와 콘텐츠",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "2",
+    "code": "HIST0292",
+    "name": "서양과 현대 세계1",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "2",
+    "code": "HIST0297",
+    "name": "서양과 현대 세계2",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "2",
+    "code": "HIST0235",
+    "name": "역사와 픽션",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "2",
+    "code": "HIST0301",
+    "name": "역사학의 역사",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "2",
+    "code": "HIST0234",
+    "name": "전쟁과 인간",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "2",
+    "code": "HIST0312",
+    "name": "중국고대사",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "2",
+    "code": "HIST0342",
+    "name": "중국근대사",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "2",
+    "code": "HIST0322",
+    "name": "중국중세사",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "2",
+    "code": "HIST0352",
+    "name": "중국현대사",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "2",
+    "code": "HIST0211",
+    "name": "한국고대사",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "2",
+    "code": "HIST0251",
+    "name": "한국현대사",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "3",
+    "code": "HIST0528",
+    "name": "국제관계사",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "3",
+    "code": "HIST0288",
+    "name": "동아시아사 논쟁과 쟁점",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "3",
+    "code": "HIST0289",
+    "name": "동아시아역사특강",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "3",
+    "code": "HIST0303",
+    "name": "사료로 보는 한국사2",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "3",
+    "code": "HIST0298",
+    "name": "서양사 논문과 콘텐츠 제작",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "3",
+    "code": "HIST0284",
+    "name": "역사논문작성법",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "3",
+    "code": "HIST0295",
+    "name": "유럽과 근대 세계1",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "3",
+    "code": "HIST0296",
+    "name": "유럽과 근대 세계2",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "3",
+    "code": "HIST0232",
+    "name": "조선시대사",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "3",
+    "code": "HIST0332",
+    "name": "중국근세사",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "3",
+    "code": "HIST0241",
+    "name": "한국근대사",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "3",
+    "code": "HIST0285",
+    "name": "한국사 논쟁과 쟁점",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "3",
+    "code": "HIST0286",
+    "name": "한국사 사료와 AI",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "4",
+    "code": "HIST0482",
+    "name": "미국사",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "4",
+    "code": "HIST0382",
+    "name": "일본사",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "4",
+    "code": "HIST0282",
+    "name": "한국사회경제사",
+    "credit": "3-3-0"
+  }
+]

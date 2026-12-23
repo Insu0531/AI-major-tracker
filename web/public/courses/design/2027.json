@@ -1,0 +1,206 @@
+[
+  {
+    "grade": "1",
+    "code": "VICD0278",
+    "name": "디자인기초",
+    "credit": "3-0-3"
+  },
+  {
+    "grade": "1",
+    "code": "VICD0259",
+    "name": "디자인애플리케이션1",
+    "credit": "3-0-3"
+  },
+  {
+    "grade": "1",
+    "code": "VICD0260",
+    "name": "디자인애플리케이션2",
+    "credit": "3-0-3"
+  },
+  {
+    "grade": "1",
+    "code": "VICD0262",
+    "name": "디자인콘셉트",
+    "credit": "3-0-3"
+  },
+  {
+    "grade": "1",
+    "code": "VICD0258",
+    "name": "시각적사고와표현",
+    "credit": "3-0-3"
+  },
+  {
+    "grade": "1",
+    "code": "VICD0261",
+    "name": "콘텐츠디자인",
+    "credit": "3-0-3"
+  },
+  {
+    "grade": "2",
+    "code": "VICD0265",
+    "name": "그래픽디자인",
+    "credit": "3-0-3"
+  },
+  {
+    "grade": "2",
+    "code": "VICD0279",
+    "name": "디자인 문화사",
+    "credit": "2-2-0"
+  },
+  {
+    "grade": "2",
+    "code": "VICD0252",
+    "name": "모션그래픽스",
+    "credit": "3-0-3"
+  },
+  {
+    "grade": "2",
+    "code": "VICD0263",
+    "name": "색채이론",
+    "credit": "2-2-0"
+  },
+  {
+    "grade": "2",
+    "code": "VICD0434",
+    "name": "아이덴티티디자인1",
+    "credit": "3-0-3"
+  },
+  {
+    "grade": "2",
+    "code": "VICD0435",
+    "name": "아이덴티티디자인2",
+    "credit": "3-0-3"
+  },
+  {
+    "grade": "2",
+    "code": "VICD0280",
+    "name": "영상콘텐츠디자인",
+    "credit": "3-0-3"
+  },
+  {
+    "grade": "2",
+    "code": "VICD0267",
+    "name": "인터랙션디자인",
+    "credit": "3-0-3"
+  },
+  {
+    "grade": "2",
+    "code": "VICD0266",
+    "name": "인터페이스디자인",
+    "credit": "3-0-3"
+  },
+  {
+    "grade": "2",
+    "code": "VICD0264",
+    "name": "타이포그래피",
+    "credit": "3-0-3"
+  },
+  {
+    "grade": "3",
+    "code": "VICD0268",
+    "name": "3D컴퓨터그래픽스",
+    "credit": "3-0-3"
+  },
+  {
+    "grade": "3",
+    "code": "VICD0274",
+    "name": "광고영상디자인",
+    "credit": "3-0-3"
+  },
+  {
+    "grade": "3",
+    "code": "VICD0255",
+    "name": "디자인리서치",
+    "credit": "3-0-3"
+  },
+  {
+    "grade": "3",
+    "code": "VICD0272",
+    "name": "디자인비즈니스",
+    "credit": "2-2-0"
+  },
+  {
+    "grade": "3",
+    "code": "VICD0273",
+    "name": "브랜딩디자인",
+    "credit": "3-0-3"
+  },
+  {
+    "grade": "3",
+    "code": "VICD0275",
+    "name": "사용자경험디자인",
+    "credit": "3-0-3"
+  },
+  {
+    "grade": "3",
+    "code": "VICD0236",
+    "name": "인포메이션디자인1",
+    "credit": "3-0-3"
+  },
+  {
+    "grade": "3",
+    "code": "VICD0269",
+    "name": "조형이론",
+    "credit": "2-2-0"
+  },
+  {
+    "grade": "3",
+    "code": "VICD0270",
+    "name": "커뮤니케이션디자인",
+    "credit": "3-0-3"
+  },
+  {
+    "grade": "3",
+    "code": "VICD0271",
+    "name": "콘텐츠에디트디자인",
+    "credit": "3-0-3"
+  },
+  {
+    "grade": "4",
+    "code": "VICD0241",
+    "name": "디자인프로젝트1",
+    "credit": "3-0-3"
+  },
+  {
+    "grade": "4",
+    "code": "VICD0242",
+    "name": "디자인프로젝트2",
+    "credit": "3-0-3"
+  },
+  {
+    "grade": "4",
+    "code": "VICD0243",
+    "name": "디자인프로젝트3",
+    "credit": "3-0-3"
+  },
+  {
+    "grade": "4",
+    "code": "VICD0245",
+    "name": "디자인프로젝트4",
+    "credit": "3-0-3"
+  },
+  {
+    "grade": "4",
+    "code": "VICD0277",
+    "name": "메타버스융합디자인",
+    "credit": "3-0-3"
+  },
+  {
+    "grade": "4",
+    "code": "VICD0246",
+    "name": "인포메이션디자인2",
+    "credit": "3-0-3"
+  },
+  {
+    "grade": "4",
+    "code": "VICD0276",
+    "name": "커뮤니케이션디자인스튜디오",
+    "credit": "3-0-3"
+  },
+  {
+    "grade": "4",
+    "code": "VICD0247",
+    "name": "패키지디자인",
+    "credit": "3-0-3"
+  }
+]

@@ -22,6 +22,7 @@ const OUT_DIR = path.join(ROOT, "web", "public", "data");
 const SCHEMA_VERSION = 1;
 
 const API = "https://knuin.knu.ac.kr/public/web/stddm/lsspr/syllabus/lectPlnInqr/selectListLectPlnInqr";
+const YRSMT_API = "https://knuin.knu.ac.kr/public/web/stddm/common/stddmCommonInfo/selectListYrsmtInfos";
 const HEADERS = {
   "Content-Type": "application/json",
   Accept: "application/json, text/javascript, */*; q=0.01",
@@ -117,16 +118,56 @@ function normalize(r, flags) {
 }
 
 /**
- * 매일 수집할 학기 (2026-11-11 사용자 요청: 다가오는 정규학기 하나만)
- * 10~3월 → 다음 1학기(11월이면 2027-1), 4~9월 → 그해 2학기.
+ * 매일 수집할 학기 (2026-12-23 사용자 요청: 앞으로 올 모든 학기·연도에 자동 적용)
+ * 날짜만 보고 정한다. 진행 중이거나 끝난 지 45일이 안 된 학기 + 앞으로 8개월 안에 시작하는 학기 전부 (계절학기 포함).
+ * 학기 기간(대략): 1학기 3/1~6/20 · 여름 6/21~7/31 · 2학기 9/1~12/20 · 겨울 12/21~다음 해 2/10
+ * 예) 12월 말 → 그해 겨울, 다음 해 1학기·여름 / 5월 → 1학기, 여름, 2학기, 겨울
  * 아직 안 열린 학기(0건)는 건너뛰므로 학교에 미리 뜨면 다음 날 새벽 바로 잡힌다.
- * 다른 학기는 Actions 수동 실행(학기 지정) 또는 `node scripts/collect-sections.mjs 2026-w`로.
  */
-function defaultSems(now = new Date()) {
-  const y = now.getFullYear();
-  const m = now.getMonth() + 1;
-  return [m >= 10 ? `${y + 1}-1` : m <= 3 ? `${y}-1` : `${y}-2`];
+const TERM_SPANS = [
+  ["1", [3, 1], [6, 20], 0],
+  ["s", [6, 21], [7, 31], 0],
+  ["2", [9, 1], [12, 20], 0],
+  ["w", [12, 21], [2, 10], 1], // 끝나는 날은 다음 해
+];
+export function defaultSems(now = new Date(), { graceDays = 45, aheadMonths = 8 } = {}) {
+  const day = 864e5;
+  const ahead = new Date(now); ahead.setMonth(ahead.getMonth() + aheadMonths);
+  const out = [];
+  for (let y = now.getFullYear() - 1; y <= now.getFullYear() + 1; y++) {
+    for (const [t, [sm, sd], [em, ed], endYearPlus] of TERM_SPANS) {
+      const start = new Date(y, sm - 1, sd);
+      const end = new Date(y + endYearPlus, em - 1, ed);
+      if (end.getTime() + graceDays * day >= now.getTime() && start <= ahead) out.push(`${y}-${t}`);
+    }
+  }
+  return out;
 }
+
+/**
+ * 학교가 강의계획서 조회에 공개해 둔 학기 목록 (sy.knu.ac.kr 화면의 학기 선택과 같은 API).
+ * 공개 기간(endDttm)이 끝나지 않은 학기만 (지난 학기는 9999년까지 상시 공개라 제외). 1·2학기와 하계·동계 계절학기만 쓴다(디딤돌 등은 화면에서 안 다룸).
+ * 실패하면 빈 목록 → 날짜 기준 defaultSems()만으로 수집.
+ */
+async function openSemsFromSchool(now = new Date()) {
+  const byCode = Object.fromEntries(Object.entries(SEM_CODES).map(([t, c]) => [c, t]));
+  try {
+    const res = await fetch(YRSMT_API, {
+      method: "POST", headers: HEADERS, signal: AbortSignal.timeout(30_000),
+      body: JSON.stringify({ search: { eventId: "EVE00251", mngtYn: "Y", dispGbn: "A", itttnCd: "1", isApi: "Y" } }),
+    });
+    const list = (await res.json())?.data ?? [];
+    const stamp = now.toISOString().replace(/\D/g, "").slice(0, 14);
+    // 지난 학기는 공개 기간이 9999년(상시 보관)으로 남아 있어 제외
+    return list.filter((x) => byCode[x.smstrSctcd] && (x.endDttm ?? "") >= stamp && !String(x.endDttm).startsWith("9999")).map((x) => `${x.year}-${byCode[x.smstrSctcd]}`);
+  } catch (e) {
+    console.warn(`학교 학기 목록 조회 실패 (${e.message}) → 날짜 기준으로만 수집`);
+    return [];
+  }
+}
+
+const TERM_ORDER = { 1: 0, s: 1, 2: 2, w: 3 };
+const sortSems = (a) => [...new Set(a)].sort((x, y) => x.slice(0, 4) - y.slice(0, 4) || TERM_ORDER[x.slice(5)] - TERM_ORDER[y.slice(5)]);
 
 async function readJson(file) {
   try { return JSON.parse(await readFile(file, "utf-8")); } catch { return null; }
@@ -183,7 +224,10 @@ async function collect(sem) {
 }
 
 async function main() {
-  const sems = process.argv.slice(2).length ? process.argv.slice(2) : defaultSems();
+  // 학기를 안 주면: 날짜로 정한 학기 + 학교가 공개 중인 학기 (앞으로 올 모든 학기·연도에 자동 적용)
+  const sems = process.argv.slice(2).length ? process.argv.slice(2) : sortSems([...defaultSems(), ...(await openSemsFromSchool())]);
+  console.log(`수집할 학기: ${sems.join(" ")}`);
+  if (process.env.LIST_ONLY) return;
   const indexFile = path.join(OUT_DIR, "index.json");
   const index = (await readJson(indexFile)) ?? { v: SCHEMA_VERSION, semesters: {} };
   let failed = false;
@@ -209,4 +253,4 @@ async function main() {
   if (failed) process.exit(1);
 }
 
-main();
+if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) main();

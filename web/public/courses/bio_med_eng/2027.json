@@ -1,0 +1,290 @@
+[
+  {
+    "grade": "1",
+    "code": "EECS0447",
+    "name": "1학년 세미나",
+    "credit": "1-1-0"
+  },
+  {
+    "grade": "1",
+    "code": "ENGR0211",
+    "name": "공학수학 1",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "1",
+    "code": "COME0301",
+    "name": "이산수학",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "1",
+    "code": "COME0331",
+    "name": "자료구조",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "1",
+    "code": "ITEC0201",
+    "name": "컴퓨터학개론",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "1",
+    "code": "MOBI0219",
+    "name": "회로공학",
+    "credit": "4-4-0"
+  },
+  {
+    "grade": "1",
+    "code": "EECS0201",
+    "name": "C프로그래밍과실습",
+    "credit": "3-2-2"
+  },
+  {
+    "grade": "2",
+    "code": "MOBI0233",
+    "name": "2학년 세미나 1",
+    "credit": "1-1-0"
+  },
+  {
+    "grade": "2",
+    "code": "MOBI0236",
+    "name": "2학년 세미나 2",
+    "credit": "1-1-0"
+  },
+  {
+    "grade": "2",
+    "code": "COME0336",
+    "name": "고급프로그래밍",
+    "credit": "3-2-2"
+  },
+  {
+    "grade": "2",
+    "code": "MOBI0215",
+    "name": "고급SW역량강화",
+    "credit": "3-2-2"
+  },
+  {
+    "grade": "2",
+    "code": "ELEC0247",
+    "name": "논리회로",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "2",
+    "code": "ELEC0323",
+    "name": "마이크로프로세서",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "2",
+    "code": "MOBI0221",
+    "name": "머신러닝 응용",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "2",
+    "code": "MOBI0208",
+    "name": "모바일앱프로그래밍",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "2",
+    "code": "COMP0422",
+    "name": "소프트웨어공학",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "2",
+    "code": "COMP0325",
+    "name": "알고리즘",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "2",
+    "code": "ELEC0520",
+    "name": "파이썬프로그래밍",
+    "credit": "3-2-2"
+  },
+  {
+    "grade": "2",
+    "code": "ELEC0206",
+    "name": "확률과정",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "2",
+    "code": "EECS0498",
+    "name": "IT, 영화 및 디지털 아트",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "2",
+    "code": "MOBI0238",
+    "name": "SW역량강화",
+    "credit": "3-2-2"
+  },
+  {
+    "grade": "3",
+    "code": "MOBI0234",
+    "name": "3학년 세미나 1",
+    "credit": "1-1-0"
+  },
+  {
+    "grade": "3",
+    "code": "MOBI0235",
+    "name": "3학년 세미나 2",
+    "credit": "1-1-0"
+  },
+  {
+    "grade": "3",
+    "code": "MOBI0212",
+    "name": "감성공학",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "3",
+    "code": "ITEC0418",
+    "name": "대규모병렬컴퓨팅",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "3",
+    "code": "MOBI0227",
+    "name": "데이타공학 및 응용",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "3",
+    "code": "COMP0322",
+    "name": "데이타베이스",
+    "credit": "3-2-2"
+  },
+  {
+    "grade": "3",
+    "code": "COMP0323",
+    "name": "데이타통신",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "3",
+    "code": "MOBI0222",
+    "name": "머신러닝",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "3",
+    "code": "MTED0231",
+    "name": "선형대수",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "3",
+    "code": "MOBI0216",
+    "name": "설계프로젝트 1",
+    "credit": "3-2-2"
+  },
+  {
+    "grade": "3",
+    "code": "ELEC0321",
+    "name": "신호및시스템",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "3",
+    "code": "MOBI0226",
+    "name": "신호처리 및 응용",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "3",
+    "code": "COMP0421",
+    "name": "영상처리",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "3",
+    "code": "COMP0312",
+    "name": "운영체제",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "3",
+    "code": "EECS0204",
+    "name": "윈도우즈프로그래밍과실습",
+    "credit": "3-2-2"
+  },
+  {
+    "grade": "3",
+    "code": "MOBI0231",
+    "name": "응용프로그래밍1",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "3",
+    "code": "MOBI0232",
+    "name": "응용프로그래밍2",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "3",
+    "code": "COMP0413",
+    "name": "컴퓨터그래픽스",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "3",
+    "code": "ELEC0331",
+    "name": "통신이론",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "4",
+    "code": "MOBI0237",
+    "name": "4학년 세미나",
+    "credit": "1-1-0"
+  },
+  {
+    "grade": "4",
+    "code": "ELEC0471",
+    "name": "디지털통신",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "4",
+    "code": "MOBI0224",
+    "name": "딥러닝",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "4",
+    "code": "MOBI0217",
+    "name": "설계프로젝트 2",
+    "credit": "3-2-2"
+  },
+  {
+    "grade": "4",
+    "code": "ELEC0475",
+    "name": "이동통신",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "4",
+    "code": "MOBI0223",
+    "name": "인공신경망",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "4",
+    "code": "MOBI0229",
+    "name": "자연어처리 및 응용",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "4",
+    "code": "MOBI0225",
+    "name": "패턴인식 및 응용",
+    "credit": "3-3-0"
+  }
+]

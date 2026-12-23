@@ -1,0 +1,200 @@
+[
+  {
+    "grade": "1",
+    "code": "TEXT0212",
+    "name": "섬유공학개론",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "1",
+    "code": "TEXT0242",
+    "name": "섬유화학실험",
+    "credit": "3-2-2"
+  },
+  {
+    "grade": "2",
+    "code": "TEXT0214",
+    "name": "고분자과학1",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "2",
+    "code": "TEXT0227",
+    "name": "고분자과학2 및 실험",
+    "credit": "3-2-2"
+  },
+  {
+    "grade": "2",
+    "code": "TEXT0225",
+    "name": "공학수학",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "2",
+    "code": "TEXT0249",
+    "name": "기능성 섬유가공학",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "2",
+    "code": "TEXT0243",
+    "name": "기초물리화학",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "2",
+    "code": "TEXT0229",
+    "name": "섬유계면과학",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "2",
+    "code": "TEXT0231",
+    "name": "섬유고분자공정",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "2",
+    "code": "TEXT0233",
+    "name": "섬유고분자물성론",
+    "credit": "3-3-9"
+  },
+  {
+    "grade": "2",
+    "code": "TEXT0230",
+    "name": "섬유물리",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "2",
+    "code": "TEXT0215",
+    "name": "유기화학개론",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "3",
+    "code": "TEXT0245",
+    "name": "색소분자화학",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "3",
+    "code": "TEXT0319",
+    "name": "섬유고분자시험법 및 실험",
+    "credit": "3-2-2"
+  },
+  {
+    "grade": "3",
+    "code": "TEXT0236",
+    "name": "섬유집합체 1",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "3",
+    "code": "TEXT0239",
+    "name": "섬유집합체 2",
+    "credit": "3-2-2"
+  },
+  {
+    "grade": "3",
+    "code": "TEXT0337",
+    "name": "스마트텍스타일",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "3",
+    "code": "TEXT0244",
+    "name": "유기소재공학개론",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "3",
+    "code": "TEXT0235",
+    "name": "유기소재응용설계",
+    "credit": "3-2-2"
+  },
+  {
+    "grade": "3",
+    "code": "TEXT0232",
+    "name": "착색화학",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "3",
+    "code": "TEXT0314",
+    "name": "천연섬유고분자학",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "3",
+    "code": "TEXT0237",
+    "name": "플라스틱소재",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "3",
+    "code": "TEXT0234",
+    "name": "합성섬유소재",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "4",
+    "code": "TEXT0247",
+    "name": "고기능성 색소소재",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "4",
+    "code": "TEXT0240",
+    "name": "고분자 생체재료",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "4",
+    "code": "TEXT0246",
+    "name": "고분자 표면제어",
+    "credit": "3-2-2"
+  },
+  {
+    "grade": "4",
+    "code": "TEXT0412",
+    "name": "고성능섬유",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "4",
+    "code": "TEXT0414",
+    "name": "기기분석 및 실습",
+    "credit": "3-2-2"
+  },
+  {
+    "grade": "4",
+    "code": "TEXT0339",
+    "name": "섬유고분자나노기술",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "4",
+    "code": "TEXT0424",
+    "name": "섬유복합재료학",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "4",
+    "code": "TEXT0238",
+    "name": "섬유통계학",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "4",
+    "code": "TEXT0248",
+    "name": "전공세미나",
+    "credit": "3-3-0"
+  },
+  {
+    "grade": "4",
+    "code": "TEXT0241",
+    "name": "탄소소재 및 실습",
+    "credit": "3-2-2"
+  }
+]

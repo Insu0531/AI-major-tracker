@@ -40,6 +40,7 @@ const [y0, y1] = (argVal("--years") ?? `2021-${new Date().getFullYear()}`).split
 const YEARS = Array.from({ length: y1 - y0 + 1 }, (_, i) => y0 + i);
 const ONLY = argVal("--only")?.split(",");
 const FROM_LIST = args.includes("--from-list");
+const BASE = args.includes("--base");
 const WORKERS = Number(argVal("--workers") ?? (FROM_LIST ? 3 : 1));
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -161,7 +162,39 @@ async function mainFromList(known, haveNames) {
   console.log(`새로 확인 ${added}개 · 저장 ${path.relative(ROOT, outFile)} (${out.length}개 학과, 대학원 ${out.filter((m) => m.level === "grad").length}개)`);
 }
 
+/**
+ * --base: 기존 학과(courses.ts MAJOR_META)에 없는 학번 파일만 채운다 (2026-12-23, 새 학번이 생겨도 자동으로).
+ * 이미 있는 파일은 건드리지 않음. 학번 범위 기본 2021~(올해+1). 결과가 빈 학번은 건너뜀.
+ * courses.ts의 cs_* 코드가 1002xx(숫자 0)로 적힌 경우가 있어, 비면 1O02xx(영문 O)로 한 번 더 시도.
+ */
+async function mainBase() {
+  const ts = await readFile(path.join(WEB, "lib", "courses.ts"), "utf-8");
+  const meta = ts.slice(ts.indexOf("MAJOR_META"));
+  const majors = [...meta.matchAll(/^\s*(\w+):\s*\{\s*deptCd:\s*"([^"]+)"(?:,\s*baseDeptCd:\s*"([^"]+)")?/gm)].map((m) => ({ key: m[1], cd: m[2], base: m[3] }));
+  const [b0, b1] = (argVal("--years") ?? `2021-${new Date().getFullYear() + 1}`).split("-").map(Number);
+  const years = Array.from({ length: b1 - b0 + 1 }, (_, i) => b0 + i);
+  const alt = (cd) => cd.replace(/^(\d)0/, "$1O");
+  let added = 0;
+  for (const m of majors) {
+    const dir = path.join(WEB, "public", "courses", m.key);
+    const have = new Set((await readdir(dir).catch(() => [])).map((f) => Number(f.replace(".json", ""))));
+    for (const year of years.filter((y) => !have.has(y))) {
+      let own = parse(await fetchCurriculum(m.cd, year));
+      if (!own.size && alt(m.cd) !== m.cd) own = parse(await fetchCurriculum(alt(m.cd), year));
+      if (!own.size) continue;
+      if (m.base) for (const [code, c] of parse(await fetchCurriculum(m.base, year))) if (!own.has(code)) own.set(code, c);
+      const list = [...own.values()].sort((a, b) => a.grade.localeCompare(b.grade) || a.name.localeCompare(b.name, "ko"));
+      await mkdir(dir, { recursive: true });
+      await writeFile(path.join(dir, `${year}.json`), JSON.stringify(list, null, 2) + "\n");
+      added++;
+      console.log(`  ✓ ${m.key} ${year}학번 (${list.length}과목)`);
+    }
+  }
+  console.log(`기존 학과 ${majors.length}개 · 학번 ${years[0]}~${years[years.length - 1]} · 새 파일 ${added}개`);
+}
+
 async function main() {
+  if (BASE) return mainBase();
   // 1. 스냅샷에서 학부 개설학과
   const secDir = path.join(WEB, "public", "data", "sections");
   const depts = new Map(); // deptCd → { name, college, sangju, total }
